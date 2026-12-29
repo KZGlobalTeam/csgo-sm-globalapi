@@ -105,7 +105,7 @@ void DoLog(LogType type, GlobalAPIRequestData hData)
     char logPrefix[64];
     FormatTime(logPrefix, sizeof(logPrefix), "%m/%d/%Y - %H:%M:%S");
 
-    char url[GlobalAPI_Max_BaseUrl_Length];
+    char url[GlobalAPI_Max_QueryUrl_Length];
     hData.GetString("url", url, sizeof(url));
 
     char pluginName[GlobalAPI_Max_PluginName_Length];
@@ -126,7 +126,7 @@ void DoLog(LogType type, GlobalAPIRequestData hData)
 
     file.WriteLine("%s HTTP %s %s", logPrefix, method, gC_LogTypes[type]);
     file.WriteLine("%s  - Caller: %s (V.%s)", logPrefix, pluginName, pluginVersion);
-    file.WriteLine("%s  - URL: %s", logPrefix, url);
+    WriteLongLine(file, logPrefix, "URL", url);
 
     if (type == LogType_Finished)
     {

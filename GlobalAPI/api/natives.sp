@@ -154,7 +154,7 @@ public int Native_DebugMessage(Handle plugin, int numParams)
         return false;
     }
 
-    char message[512];
+    char message[2048];
     FormatNativeString(0, 1, 2, sizeof(message), _, message);
 
     LogMessage("%s", message);
