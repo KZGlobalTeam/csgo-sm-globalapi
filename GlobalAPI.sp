@@ -8,7 +8,6 @@
 #include <SteamWorks>
 
 #include <GlobalAPI>
-#include <GlobalAPI/request>
 
 // ====================== FORMATTING ========================= //
 
@@ -39,6 +38,7 @@ int gI_mapFilesize = -1;
 #include "GlobalAPI/misc.sp"
 #include "GlobalAPI/commands.sp"
 
+#include "GlobalAPI/http/request.sp"
 #include "GlobalAPI/http/get.sp"
 #include "GlobalAPI/http/post.sp"
 #include "GlobalAPI/http/forwards.sp"

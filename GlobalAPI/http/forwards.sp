@@ -1,4 +1,4 @@
-public void Global_HTTP_Started(Handle request, GlobalAPIRequestData hData)
+void Global_HTTP_Started(Handle request, GlobalAPIRequestData hData)
 {
     hData.SetFloat("_requestStartTime", GetEngineTime());
     hData.SetHidden("_requestStartTime", true);

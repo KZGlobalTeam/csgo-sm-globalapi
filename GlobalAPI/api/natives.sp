@@ -123,6 +123,13 @@ public int Native_SendRequest(Handle plugin, int numParams)
         hData = view_as<GlobalAPIRequestData>(hData.DeepCopy());
     }
 
+    if (hData.KeyRequired && !gB_usingAPIKey && !gCV_Debug.BoolValue)
+    {
+        LogMessage("[GlobalAPI] Using this method requires an API key, and you dont seem to have one setup!");
+        CleanupRequestData(hData);
+        return false;
+    }
+
     switch (hData.RequestType)
     {
         case GlobalAPIRequestType_GET: return HTTPGet(hData);

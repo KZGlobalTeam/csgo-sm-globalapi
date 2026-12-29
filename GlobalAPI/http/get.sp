@@ -1,12 +1,5 @@
 bool HTTPGet(GlobalAPIRequestData hData)
 {
-    if (hData.KeyRequired && !gB_usingAPIKey && !gCV_Debug.BoolValue)
-    {
-        LogMessage("[GlobalAPI] Using this method requires an API key, and you dont seem to have one setup!");
-        CleanupRequestData(hData);
-        return false;
-    }
-
     char requestParams[GlobalAPI_Max_QueryParams_Length];
     hData.ToString(requestParams, sizeof(requestParams));
 
@@ -33,8 +26,6 @@ bool HTTPGet(GlobalAPIRequestData hData)
         return false;
     }
 
-    request.SetData(hData);
-
     // Replays can take longer than any fixed limit
     if (hData.AcceptType == GlobalAPIRequestAcceptType_OctetStream)
     {
@@ -45,22 +36,5 @@ bool HTTPGet(GlobalAPIRequestData hData)
         request.SetTimeout(15);
     }
 
-    request.SetCallbacks();
-    request.SetPoweredByHeader();
-    request.SetEnvironmentHeaders(gC_MetamodVersion, gC_SourcemodVersion);
-    request.SetAcceptHeaders(hData);
-    request.SetContentTypeHeader(hData);
-    request.SetRequestOriginHeader(hData);
-    request.SetAuthenticationHeader(gC_apiKey);
-
-    if (!request.Send(hData))
-    {
-        LogError("[GlobalAPI] Could not send request to \"%s\"", requestUrl);
-
-        delete request;
-        CleanupRequestData(hData);
-        return false;
-    }
-
-    return true;
+    return PrepareAndSend(request, hData, requestUrl);
 }
