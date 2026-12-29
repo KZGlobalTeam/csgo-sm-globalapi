@@ -13,7 +13,7 @@
  * @param plugin                Plugin handle to retrieve name from
  * @return                        String representation of the plugin name
  */
-stock void GetPluginDisplayName(Handle plugin, char[] pluginName, int maxlength)
+stock void GlobalAPI_GetPluginDisplayName(Handle plugin, char[] pluginName, int maxlength)
 {
     if (!GetPluginInfo(plugin, PlInfo_Name, pluginName, maxlength))
     {
@@ -27,7 +27,7 @@ stock void GetPluginDisplayName(Handle plugin, char[] pluginName, int maxlength)
  * @param plugin                Plugin handle to retrieve version from
  * @return                        String representation of the plugin version
  */
-stock void GetPluginVersion(Handle plugin, char[] pluginVersion, int maxlength)
+stock void GlobalAPI_GetPluginVersion(Handle plugin, char[] pluginVersion, int maxlength)
 {
     if (!GetPluginInfo(plugin, PlInfo_Version, pluginVersion, maxlength))
     {
@@ -42,7 +42,7 @@ stock void GetPluginVersion(Handle plugin, char[] pluginVersion, int maxlength)
  * @param maxlength                Max length of the buffer
  * @noreturn
  */
-stock void GetMapDisplay(char[] buffer, int maxlength)
+stock void GlobalAPI_GetMapDisplay(char[] buffer, int maxlength)
 {
     char map[PLATFORM_MAX_PATH];
     GetCurrentMap(map, sizeof(map));
@@ -58,7 +58,7 @@ stock void GetMapDisplay(char[] buffer, int maxlength)
  * @param maxlength                Max length of the buffer
  * @noreturn
  */
-stock void GetMapFullPath(char[] buffer, int maxlength)
+stock void GlobalAPI_GetMapFullPath(char[] buffer, int maxlength)
 {
     char mapPath[PLATFORM_MAX_PATH];
     GetCurrentMap(mapPath, sizeof(mapPath));
@@ -136,7 +136,7 @@ stock void GlobalAPI_URLEncode(const char[] value, char[] buffer, int maxlength)
 }
 
 // TODO: Docs
-stock bool TryCreateDirectory(char directory[PLATFORM_MAX_PATH])
+stock bool GlobalAPI_TryCreateDirectory(char directory[PLATFORM_MAX_PATH])
 {
 	if (DirExists(directory))
 	{
@@ -151,3 +151,31 @@ stock bool TryCreateDirectory(char directory[PLATFORM_MAX_PATH])
 
 	return true;
 }
+
+// Define GlobalAPI_NO_LEGACY_STOCKS before the include if these clash with your functions
+#if !defined GlobalAPI_NO_LEGACY_STOCKS
+stock void GetPluginDisplayName(Handle plugin, char[] pluginName, int maxlength)
+{
+    GlobalAPI_GetPluginDisplayName(plugin, pluginName, maxlength);
+}
+
+stock void GetPluginVersion(Handle plugin, char[] pluginVersion, int maxlength)
+{
+    GlobalAPI_GetPluginVersion(plugin, pluginVersion, maxlength);
+}
+
+stock void GetMapDisplay(char[] buffer, int maxlength)
+{
+    GlobalAPI_GetMapDisplay(buffer, maxlength);
+}
+
+stock void GetMapFullPath(char[] buffer, int maxlength)
+{
+    GlobalAPI_GetMapFullPath(buffer, maxlength);
+}
+
+stock bool TryCreateDirectory(char directory[PLATFORM_MAX_PATH])
+{
+    return GlobalAPI_TryCreateDirectory(directory);
+}
+#endif

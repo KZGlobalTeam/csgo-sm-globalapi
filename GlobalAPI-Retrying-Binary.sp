@@ -41,7 +41,7 @@ public void OnPluginStart()
     char rootDirPath[PLATFORM_MAX_PATH];
     BuildPath(Path_SM, rootDirPath, sizeof(rootDirPath), "%s", DATA_PATH);
 
-    if (!TryCreateDirectory(rootDirPath))
+    if (!GlobalAPI_TryCreateDirectory(rootDirPath))
     {
         SetFailState("Failed to create directory %s", rootDirPath);
     }
@@ -49,7 +49,7 @@ public void OnPluginStart()
     char filesDirPath[PLATFORM_MAX_PATH];
     BuildPath(Path_SM, filesDirPath, sizeof(filesDirPath), "%s/files", DATA_PATH);
 
-    if (!TryCreateDirectory(filesDirPath))
+    if (!GlobalAPI_TryCreateDirectory(filesDirPath))
     {
         SetFailState("Failed to create directory %s", filesDirPath);
     }

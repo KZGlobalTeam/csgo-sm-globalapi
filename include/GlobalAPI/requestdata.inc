@@ -40,8 +40,8 @@ methodmap GlobalAPIRequestData < JSON_Object
         {
             char name[GlobalAPI_Max_PluginName_Length];
             char version[GlobalAPI_Max_PluginVersion_Length];
-            GetPluginDisplayName(plugin, name, sizeof(name));
-            GetPluginVersion(plugin, version, sizeof(version));
+            GlobalAPI_GetPluginDisplayName(plugin, name, sizeof(name));
+            GlobalAPI_GetPluginVersion(plugin, version, sizeof(version));
             requestData.SetString("pluginName", name);
             requestData.SetString("pluginVersion", version);
         }

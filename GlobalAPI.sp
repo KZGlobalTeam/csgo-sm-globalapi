@@ -68,7 +68,7 @@ public APLRes AskPluginLoad2(Handle myself, bool late, char[] error, int err_max
     char dataDir[PLATFORM_MAX_PATH];
     BuildPath(Path_SM, dataDir, sizeof(dataDir), "%s", DATA_DIR);
 
-    TryCreateDirectory(dataDir);
+    GlobalAPI_TryCreateDirectory(dataDir);
 
     // TODO: Create empty apikey file?
 
@@ -91,8 +91,8 @@ public void OnPluginStart()
 
 public void OnMapStart()
 {
-    GetMapDisplay(gC_mapName, sizeof(gC_mapName));
-    GetMapFullPath(gC_mapPath, sizeof(gC_mapPath));
+    GlobalAPI_GetMapDisplay(gC_mapName, sizeof(gC_mapName));
+    GlobalAPI_GetMapFullPath(gC_mapPath, sizeof(gC_mapPath));
     gI_mapFilesize = FileSize(gC_mapPath);
 }
 

@@ -61,7 +61,7 @@ public void OnPluginStart()
 {
     BuildPath(Path_SM, gC_LogsDir, sizeof(gC_LogsDir), "logs/GlobalAPI");
 
-    if (!TryCreateDirectory(gC_LogsDir))
+    if (!GlobalAPI_TryCreateDirectory(gC_LogsDir))
     {
         SetFailState("Failed to create directory %s", gC_LogsDir);
     }
