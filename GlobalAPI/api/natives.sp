@@ -76,9 +76,6 @@ void CreateNatives()
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_IsInit();
-*/
 public int Native_IsInit(Handle plugin, int numParams)
 {
     return gB_IsInit;
@@ -86,9 +83,6 @@ public int Native_IsInit(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native void GlobalAPI_GetAPIKey(char[] buffer, int maxlength)
-*/
 public int Native_GetAPIKey(Handle plugin, int numParams)
 {
     int maxlength = GetNativeCell(2);
@@ -98,9 +92,6 @@ public int Native_GetAPIKey(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_HasAPIKey()
-*/
 public int Native_HasAPIKey(Handle plugin, int numParams)
 {
     return gB_usingAPIKey;
@@ -108,9 +99,6 @@ public int Native_HasAPIKey(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_IsStaging()
-*/
 public int Native_IsStaging(Handle plugin, int numParams)
 {
     return gCV_Staging.BoolValue;
@@ -118,9 +106,6 @@ public int Native_IsStaging(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_IsDebugging()
-*/
 public int Native_IsDebugging(Handle plugin, int numParams)
 {
     return gCV_Debug.BoolValue;
@@ -128,9 +113,6 @@ public int Native_IsDebugging(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_SendRequest(GlobalAPIRequestData hData)
-*/
 public int Native_SendRequest(Handle plugin, int numParams)
 {
     GlobalAPIRequestData hData = GetNativeCell(1);
@@ -153,9 +135,6 @@ public int Native_SendRequest(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_DebugMessage(const char[] message, any ...)
-*/
 public int Native_DebugMessage(Handle plugin, int numParams)
 {
     if (!gCV_Debug.BoolValue)
@@ -172,9 +151,6 @@ public int Native_DebugMessage(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetAuthStatus(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE);
-*/
 #define GlobalAPI_GetAuthStatus_Endpoint "auth/status"
 public int Native_GetAuthStatus(Handle plugin, int numParams)
 {
@@ -197,13 +173,6 @@ public int Native_GetAuthStatus(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetBans(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, char[] banTypes = DEFAULT_STRING,
-                                    char[] banTypesList = DEFAULT_STRING, bool isExpired = DEFAULT_BOOL, char[] ipAddress = DEFAULT_STRING,
-                                    char[] steamId64 = DEFAULT_STRING, char[] steamId = DEFAULT_STRING, char[] notesContain = DEFAULT_STRING,
-                                    char[] statsContain = DEFAULT_STRING, int serverId = DEFAULT_INT, char[] createdSince = DEFAULT_STRING,
-                                    char[] updatedSince = DEFAULT_STRING, int offset = DEFAULT_INT, int limit = DEFAULT_INT)
-*/
 #define GlobalAPI_GetBans_Endpoint "bans"
 public int Native_GetBans(Handle plugin, int numParams)
 {
@@ -272,10 +241,6 @@ public int Native_GetBans(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_CreateBan(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE,
-                                        char[] steamId, char[] banType, char[] stats, char[] notes, char[] ip)
-*/
 #define GlobalAPI_CreateBan_Endpoint "bans"
 public int Native_CreateBan(Handle plugin, int numParams)
 {
@@ -319,17 +284,6 @@ public int Native_CreateBan(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetJumpstats(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, int id = DEFAULT_INT,
-                                        int serverId = DEFAULT_INT, char[] steamId64 = DEFAULT_STRING, char[] steamId = DEFAULT_STRING,
-                                        char[] jumpType = DEFAULT_STRING, char[] steamId64List = DEFAULT_STRING, 
-                                        char[] jumpTypeList = DEFAULT_STRING, float greaterThanDistance = DEFAULT_FLOAT,
-                                        float lessThanDistance = DEFAULT_FLOAT, bool isMsl = DEFAULT_BOOL,
-                                        bool isCrouchBind = DEFAULT_BOOL, bool isForwardBind = DEFAULT_BOOL,
-                                        bool isCrouchBoost = DEFAULT_BOOL, int updatedById = DEFAULT_INT,
-                                        char[] createdSince = DEFAULT_STRING, char[] updatedSince = DEFAULT_STRING,
-                                        int offset = DEFAULT_INT, int limit = DEFAULT_INT)
-*/
 #define GlobalAPI_GetJumpstats_Endpoint "jumpstats"
 public int Native_GetJumpstats(Handle plugin, int numParams)
 {
@@ -406,11 +360,6 @@ public int Native_GetJumpstats(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_CreateJumpstat(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, char[] steamId,
-                                            int jumpType, float distance, char[] jumpJsonInfo, int tickRate, int mslCount,
-                                            bool isCrouchBind, bool isForwardBind, bool isCrouchBoost, int strafeCount)
-*/
 #define GlobalAPI_CreateJumpstat_Endpoint "jumpstats"
 public int Native_CreateJumpstat(Handle plugin, int numParams)
 {
@@ -460,17 +409,6 @@ public int Native_CreateJumpstat(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetJumpstatTop(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, char[] jumpType,
-                                            int id = DEFAULT_INT, int serverId = DEFAULT_INT, char[] steamId64 = DEFAULT_STRING,
-                                            char[] steamId = DEFAULT_STRING, char[] steamId64List = DEFAULT_STRING,
-                                            char[] jumpTypeList = DEFAULT_STRING, float greaterThanDistance = DEFAULT_FLOAT,
-                                            float lessThanDistance = DEFAULT_FLOAT, bool isMsl = DEFAULT_BOOL,
-                                            bool isCrouchBind = DEFAULT_BOOL, bool isForwardBind = DEFAULT_BOOL,
-                                            bool isCrouchBoost = DEFAULT_BOOL, int updatedById = DEFAULT_INT,
-                                            char[] createdSince = DEFAULT_STRING, char[] updatedSince = DEFAULT_STRING,
-                                            int offset = DEFAULT_INT, int limit = DEFAULT_INT)
-*/
 #define GlobalAPI_GetJumpstatTop_Endpoint "jumpstats/{jump_type}/top"
 public int Native_GetJumpstatTop(Handle plugin, int numParams)
 {
@@ -545,9 +483,6 @@ public int Native_GetJumpstatTop(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetJumpstatTop30(OnAPICallFinished callback = INVALID_HANDLE, any data = INVALID_HANDLE, char[] jumpType)
-*/
 #define GlobalAPI_GetJumpstatTop30_Endpoint "jumpstats/{jump_type}/top30"
 public int Native_GetJumpstatTop30(Handle plugin, int numParams)
 {
@@ -573,12 +508,6 @@ public int Native_GetJumpstatTop30(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetMaps(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, char[] name = DEFAULT_STRING,
-                                    int largerThanFilesize = DEFAULT_INT, int smallerThanFilesize = DEFAULT_INT, bool isValidated = DEFAULT_BOOL,
-                                    int difficulty = DEFAULT_INT, char[] createdSince = DEFAULT_STRING, char[] updatedSince = DEFAULT_STRING,
-                                    int offset = DEFAULT_INT, int limit = DEFAULT_INT)
-*/
 #define GlobalAPI_GetMaps_Endpoint "maps"
 public int Native_GetMaps(Handle plugin, int numParams)
 {
@@ -626,9 +555,6 @@ public int Native_GetMaps(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetMapById(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, int id)
-*/
 #define GlobalAPI_GetMapById_Endpoint "maps/{id}"
 public int Native_GetMapById(Handle plugin, int numParams)
 {
@@ -652,9 +578,6 @@ public int Native_GetMapById(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetMapByName(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, const char[] name)
-*/
 #define GlobalAPI_GetMapByName_Endpoint "maps/name/{map_name}"
 public int Native_GetMapByName(Handle plugin, int numParams)
 {
@@ -680,9 +603,6 @@ public int Native_GetMapByName(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetModes(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE)
-*/
 #define GlobalAPI_GetModes_Endpoint "modes"
 public int Native_GetModes(Handle plugin, int numParams)
 {
@@ -704,9 +624,6 @@ public int Native_GetModes(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetModeById(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, int id)
-*/
 #define GlobalAPI_GetModeById_Endpoint "modes/id/{id}"
 public int Native_GetModeById(Handle plugin, int numParams)
 {
@@ -730,9 +647,6 @@ public int Native_GetModeById(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetModeByName(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, char[] name)
-*/
 #define GlobalAPI_GetModeByName_Endpoint "modes/name/{mode_name}"
 public int Native_GetModeByName(Handle plugin, int numParams)
 {
@@ -758,12 +672,6 @@ public int Native_GetModeByName(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetPlayers(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, char[] steamId = DEFAULT_STRING,
-                                        bool isBanned = DEFAULT_BOOL, int totalRecords = DEFAULT_INT,
-                                        char[] ip = DEFAULT_STRING, char[] steamId64List = DEFAULT_STRING,
-                                        char[] name = DEFAULT_STRING, int offset = DEFAULT_INT, int limit = DEFAULT_INT)
-*/
 #define GlobalAPI_GetPlayers_Endpoint "players"
 public int Native_GetPlayers(Handle plugin, int numParams)
 {
@@ -817,9 +725,6 @@ public int Native_GetPlayers(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetPlayerBySteamId(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, char[] steamId = DEFAULT_STRING)
-*/
 #define GlobalAPI_GetPlayerBySteamId_Endpoint "players/steamid/{steamid}"
 public int Native_GetPlayerBySteamId(Handle plugin, int numParams)
 {
@@ -845,9 +750,6 @@ public int Native_GetPlayerBySteamId(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetPlayerBySteamIdAndIp(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, char[] steamId, char[] ip)
-*/
 #define GlobalAPI_GetPlayerBySteamIdAndIp_Endpoint "players/steamid/{steamid}/ip/{ip}"
 public int Native_GetPlayerBySteamIdAndIp(Handle plugin, int numParams)
 {
@@ -878,9 +780,6 @@ public int Native_GetPlayerBySteamIdAndIp(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetPlayerAlts(OnAPICallFinished callback = INVALID_FUNCTION, any data = DEFAULT_DATA, char[] steamId);
-*/
 #define GlobalAPI_GetPlayerAlts_Endpoint "players/steamid/{steamid}/alts"
 public int Native_GetPlayerAlts(Handle plugin, int numParams)
 {
@@ -906,9 +805,6 @@ public int Native_GetPlayerAlts(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetBannedPlayers(OnAPICallFinished callback = INVALID_FUNCTION, any data = DEFAULT_DATA, char[] steamIds);
-*/
 #define GlobalAPI_GetBannedPlayers_Endpoint "players/get_banned_players/steamid"
 public int Native_GetBannedPlayers(Handle plugin, int numParams)
 {
@@ -934,10 +830,6 @@ public int Native_GetBannedPlayers(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_CreateRecord(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, char[] steamId, int mapId,
-                                        char[] mode, int stage, int tickRate, int teleports, float time)
-*/
 #define GlobalAPI_CreateRecord_Endpoint "records"
 public int Native_CreateRecord(Handle plugin, int numParams)
 {
@@ -981,9 +873,6 @@ public int Native_CreateRecord(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetRecordPlaceById(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, int id)
-*/
 #define GlobalAPI_GetRecordPlaceById_Endpoint "records/place/{id}"
 public int Native_GetRecordPlaceById(Handle plugin, int numParams)
 {
@@ -1007,14 +896,6 @@ public int Native_GetRecordPlaceById(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetRecordsTop(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE,
-                                            char[] steamId = DEFAULT_STRING, char[] steamId64 = DEFAULT_STRING, int mapId = DEFAULT_INT,
-                                            char[] mapName = DEFAULT_STRING, int tickRate = DEFAULT_INT, int stage = DEFAULT_INT,
-                                            char[] modes = DEFAULT_STRING, bool hasTeleports = DEFAULT_BOOL, char[] playerName = DEFAULT_STRING,
-                                            int offset = DEFAULT_INT, int limit = DEFAULT_INT, int serverId = DEFAULT_INT,
-                                            bool isOverall = DEFAULT_BOOL, int recordFilterId = DEFAULT_INT)
-*/
 #define GlobalAPI_GetRecordsTop_Endpoint "records/top"
 public int Native_GetRecordsTop(Handle plugin, int numParams)
 {
@@ -1087,14 +968,6 @@ public int Native_GetRecordsTop(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetRecordsTopRecent(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, char[] steamId = DEFAULT_STRING,
-                                                char[] steamId64 = DEFAULT_STRING, int mapId = DEFAULT_INT, char[] mapName = DEFAULT_STRING,
-                                                int tickRate = DEFAULT_INT, int stage = DEFAULT_INT, char[] modes = DEFAULT_STRING,
-                                                int placeTopAtLeast = DEFAULT_INT, int placeTopOverallAtLeast = DEFAULT_INT,
-                                                bool hasTeleports = DEFAULT_BOOL, char[] createdSince = DEFAULT_STRING,
-                                                char[] playerName = DEFAULT_STRING, int offset = DEFAULT_INT, int limit = DEFAULT_INT)
-*/
 #define GlobalAPI_GetRecordsTopRecent_Endpoint "records/top/recent"
 public int Native_GetRecordsTopRecent(Handle plugin, int numParams)
 {
@@ -1160,16 +1033,6 @@ public int Native_GetRecordsTopRecent(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetRecordsTopWorldRecords(OnAPICallFinished callback = INVALID_FUNCTION, any data = DEFAULT_DATA,
-                                                    int[] ids = DEFAULT_INT_ARRAY, int idsLength = DEFAULT_INT,
-                                                    int[] mapIds = DEFAULT_INT_ARRAY, int mapIdsLength = DEFAULT_INT,
-                                                    int[] stages = DEFAULT_INT_ARRAY, int stagesLength = DEFAULT_INT,
-                                                    int[] modeIds = DEFAULT_INT_ARRAY, int modeIdsLength = DEFAULT_INT,
-                                                    int[] tickRates = DEFAULT_INT_ARRAY, int tickRatesLength = DEFAULT_INT,
-                                                    bool hasTeleports = DEFAULT_BOOL, char[] mapTag = DEFAULT_STRING,
-                                                    int offset = DEFAULT_INT, int limit = DEFAULT_INT);
-*/
 #define GlobalAPI_GetRecordsTopWorldRecords_Endpoint "records/top/world_records"
 public int Native_GetRecordsTopWorldRecords(Handle plugin, int numParams)
 {
@@ -1223,9 +1086,6 @@ public int Native_GetRecordsTopWorldRecords(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetRecordById(OnAPICallFinished callback = INVALID_FUNCTION, any data = DEFAULT_DATA, int id);
-*/
 #define GlobalAPI_GetRecordById_Endpoint "records/{id}"
 public int Native_GetRecordById(Handle plugin, int numParams)
 {
@@ -1249,15 +1109,6 @@ public int Native_GetRecordById(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetRecordsRecordFilter(OnAPICallFinished callback = INVALID_FUNCTION, any data = DEFAULT_DATA,
-                                                 int[] ids = DEFAULT_INT_ARRAY, int idsLength = DEFAULT_INT,
-                                                 int[] mapIds = DEFAULT_INT_ARRAY, int mapIdsLength = DEFAULT_INT,
-                                                 int[] stages = DEFAULT_INT_ARRAY, int stagesLength = DEFAULT_INT,
-                                                 int[] modeIds = DEFAULT_INT_ARRAY, int modeIdsLength = DEFAULT_INT,
-                                                 int[] tickRates = DEFAULT_INT_ARRAY, int tickRatesLength = DEFAULT_INT,
-                                                 bool hasTeleports = DEFAULT_BOOL, int offset = DEFAULT_INT, int limit = DEFAULT_INT);
-*/
 #define GlobalAPI_GetRecordsRecordFilter_Endpoint "records/record_filter"
 public int Native_GetRecordsRecordFilter(Handle plugin, int numParams)
 {
@@ -1306,12 +1157,6 @@ public int Native_GetRecordsRecordFilter(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetServers(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE,
-                                        int id = DEFAULT_INT, int port = DEFAULT_INT, char[] ip = DEFAULT_STRING,
-                                        char[] name = DEFAULT_STRING, char[] ownerSteamId64 = DEFAULT_STRING,
-                                        int approvalStatus = DEFAULT_INT, int offset = DEFAULT_INT, int limit = DEFAULT_INT)
-*/
 #define GlobalAPI_GetServers_Endpoint "servers"
 public int Native_GetServers(Handle plugin, int numParams)
 {
@@ -1357,9 +1202,6 @@ public int Native_GetServers(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetServerById(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, int id)
-*/
 #define GlobalAPI_GetServerById_Endpoint "servers/{id}"
 public int Native_GetServerById(Handle plugin, int numParams)
 {
@@ -1383,9 +1225,6 @@ public int Native_GetServerById(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetServersByName(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, char[] serverName)
-*/
 #define GlobalAPI_GetServersByName_Endpoint "servers/name/{server_name}"
 public int Native_GetServersByName(Handle plugin, int numParams)
 {
@@ -1411,9 +1250,6 @@ public int Native_GetServersByName(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetServersOwned(OnAPICallFinished callback = INVALID_FUNCTION, any data = DEFAULT_DATA, int offset = DEFAULT_INT, int limit = DEFAULT_INT);
-*/
 #define GlobalAPI_GetServersOwned_Endpoint "servers/owned"
 public int Native_GetServersOwned(Handle plugin, int numParams)
 {
@@ -1440,19 +1276,6 @@ public int Native_GetServersOwned(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetPlayerRanks(OnAPICallFinished callback = INVALID_FUNCTION, any data = DEFAULT_DATA,
-                                        int pointsGreaterThan = DEFAULT_INT, float averageGreaterThan = DEFAULT_FLOAT,
-                                        float ratingGreaterThan = DEFAULT_FLOAT, int finishesGreaterThan = DEFAULT_INT,
-                                        char[] steamId64List = DEFAULT_STRING,
-                                        int[] recordFilterIds = DEFAULT_INT_ARRAY, int recordFilterIdsLength = DEFAULT_INT,
-                                        int[] mapIds = DEFAULT_INT_ARRAY, int mapIdsLength = DEFAULT_INT,
-                                        int[] stages = DEFAULT_INT_ARRAY, int stagesLength = DEFAULT_INT,
-                                        int[] modeIds = DEFAULT_INT_ARRAY, int modeIdsLength = DEFAULT_INT,
-                                        int[] tickRates = DEFAULT_INT_ARRAY, int tickRatesLength = DEFAULT_INT,
-                                        bool hasTeleports = DEFAULT_BOOL, int offset = DEFAULT_INT, int limit = DEFAULT_INT,
-                                        char[] mapTag = DEFAULT_STRING);
-*/
 #define GlobalAPI_GetPlayerRanks_Endpoint "player_ranks"
 public int Native_GetPlayerRanks(Handle plugin, int numParams)
 {
@@ -1631,10 +1454,6 @@ public int Native_GetRecordFilterDistributions(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetReplayList(OnAPICallFinished callback = INVALID_FUNCTION, any data = DEFAULT_DATA,
-                                        int offset = DEFAULT_INT, int limit = DEFAULT_INT);
-*/
 #define GlobalAPI_GetReplayList_Endpoint "records/replay/list"
 public int Native_GetReplayList(Handle plugin, int numParams)
 {
@@ -1660,9 +1479,6 @@ public int Native_GetReplayList(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetReplayByRecordId(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, int recordId);
-*/
 #define GlobalAPI_GetReplayByRecordId_Endpoint "records/{record_id}/replay"
 public int Native_GetReplayByRecordId(Handle plugin, int numParams)
 {
@@ -1687,9 +1503,6 @@ public int Native_GetReplayByRecordId(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetReplayByReplayId(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE, int replayId);
-*/
 #define GlobalAPI_GetReplayByReplayId_Endpoint "records/replay/{replay_id}"
 public int Native_GetReplayByReplayId(Handle plugin, int numParams)
 {
@@ -1714,10 +1527,6 @@ public int Native_GetReplayByReplayId(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_CreateReplayForRecordId(OnAPICallFinished callback = INVALID_FUNCTION, any data = INVALID_HANDLE,
-                                                    int recordId, char[] replayFile);
-*/
 #define GlobalAPI_CreateReplayForRecordId_Endpoint "records/{record_id}/replay"
 public int Native_CreateReplayForRecordId(Handle plugin, int numParams)
 {
@@ -1748,14 +1557,6 @@ public int Native_CreateReplayForRecordId(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetOverall(OnAPICallFinished callback = INVALID_FUNCTION, any data = DEFAULT_DATA,
-                                     int[] mapIds = DEFAULT_INT_ARRAY, int mapIdsLength = DEFAULT_INT,
-                                     int[] modeIds = DEFAULT_INT_ARRAY, int modeIdsLength = DEFAULT_INT,
-                                     int[] stages = DEFAULT_INT_ARRAY, int stagesLength = DEFAULT_INT,
-                                     int[] tickRates = DEFAULT_INT_ARRAY, int tickRatesLength = DEFAULT_INT,
-                                     int offset = DEFAULT_INT, int limit = DEFAULT_INT);
-*/
 #define GlobalAPI_GetOverall_Endpoint "overall"
 public int Native_GetOverall(Handle plugin, int numParams)
 {
@@ -1798,9 +1599,6 @@ public int Native_GetOverall(Handle plugin, int numParams)
 
 // =========================================================== //
 
-/*
-    native bool GlobalAPI_GetTeam(OnAPICallFinished callback = INVALID_FUNCTION, any data = DEFAULT_DATA, char[] role);
-*/
 #define GlobalAPI_GetTeam_Endpoint "team/{role}"
 public int Native_GetTeam(Handle plugin, int numParams)
 {
