@@ -18,7 +18,7 @@ methodmap GlobalAPIRequest < Handle
     * Creates a new GlobalAPIRequest
     *
     * @param url        URL of the request
-    * @param method     SteamWorks k_ETTPMethod of the request
+    * @param method     SteamWorks k_EHTTPMethod of the request
     * @return           A new GlobalAPIRequest handle
     */
     public GlobalAPIRequest(char[] url, EHTTPMethod method)
@@ -129,7 +129,7 @@ methodmap GlobalAPIRequest < Handle
     }
 
    /**
-    * Sets envinroment headers (MetaMod & SourceMod)
+    * Sets environment headers (MetaMod & SourceMod)
     *
     * @param mmVersion  MetaMod version string
     * @param smVersion  SourceMod version string

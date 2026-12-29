@@ -135,19 +135,18 @@ stock void GlobalAPI_URLEncode(const char[] value, char[] buffer, int maxlength)
     buffer[pos] = '\0';
 }
 
-// TODO: Docs
 stock bool TryCreateDirectory(char directory[PLATFORM_MAX_PATH])
 {
-	if (DirExists(directory))
-	{
-		return true;
-	}
+    if (DirExists(directory))
+    {
+        return true;
+    }
 
-	if (!CreateDirectory(directory, 511))
-	{
-		LogError("Failed to create directory %s", directory);
-		return false;
-	}
+    if (!CreateDirectory(directory, 511))
+    {
+        LogError("Failed to create directory %s", directory);
+        return false;
+    }
 
-	return true;
+    return true;
 }
