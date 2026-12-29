@@ -81,7 +81,7 @@ enum
     it could not be decoded or was over 2.5 MiB, or it was a download (file path in hData "dataFilePath", unset if not written).
     Both handles are freed after the callback returns.
     The callback is not called when the native returned false,
-    nor for a request GlobalAPI-Retrying-Binary resends later.
+    nor for a request GlobalAPI-Retrying-Binary resends later (see GlobalAPI_OnRetriedRequestSucceeded).
 */
 typeset OnAPICallFinished
 {
@@ -162,6 +162,18 @@ forward void GlobalAPI_OnRequestStarted(Handle request, GlobalAPIRequestData hDa
  * @noreturn
  */
 forward void GlobalAPI_OnRequestFinished(Handle request, GlobalAPIRequestData hData);
+
+/**
+ * Called when a request that failed before has succeeded on a retry, in place of its callback
+ *
+ * @note                Called for every plugin's requests, "url" and the parameters in hData tell which one it was
+ * @note                The original data, callback and plugin name are not kept
+ * @note                Both handles are freed after the forward returns
+ * @param hResponse     JSON_Object or JSON_Array handle to the response, null in the same cases as for callbacks
+ * @param hData         GlobalAPIRequestData handle for the request
+ * @noreturn
+ */
+forward void GlobalAPI_OnRetriedRequestSucceeded(JSON_Object hResponse, GlobalAPIRequestData hData);
 
 // ======================= NATIVES =========================== //
 

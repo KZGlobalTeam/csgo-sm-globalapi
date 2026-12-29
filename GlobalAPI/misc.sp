@@ -130,4 +130,9 @@ void CallForward(JSON_Object hJson, GlobalAPIRequestData hData)
         Call_PushCell(hData.Data);
         Call_Finish();
     }
+
+    if (hData.IsRetried && !hData.Failure)
+    {
+        Call_Global_OnRetriedRequestSucceeded(hJson, hData);
+    }
 }
