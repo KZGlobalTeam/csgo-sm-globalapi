@@ -48,6 +48,18 @@ methodmap GlobalAPIRequest < Handle
     }
 
    /**
+    * Sets how long the request may go without receiving data
+    *
+    * @note             Sent data does not count, so this limits a whole upload
+    * @param seconds    Timeout in seconds
+    * @return           Whether the operation was successful
+    */
+    public bool SetActivityTimeout(int seconds)
+    {
+        return SteamWorks_SetHTTPRequestNetworkActivityTimeout(this, seconds);
+    }
+
+   /**
     * Sets request body
     *
     * @param hData      GlobalAPIRequestData containing contentType
