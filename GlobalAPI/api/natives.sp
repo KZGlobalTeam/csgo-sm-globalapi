@@ -162,13 +162,7 @@ public int Native_GetAuthStatus(Handle plugin, int numParams)
     hData.KeyRequired = true;
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetAuthStatus_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetAuthStatus_Endpoint);
 }
 
 // =========================================================== //
@@ -230,13 +224,7 @@ public int Native_GetBans(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetBans_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetBans_Endpoint);
 }
 
 // =========================================================== //
@@ -273,13 +261,7 @@ public int Native_CreateBan(Handle plugin, int numParams)
     hData.KeyRequired = true;
     hData.RequestType = GlobalAPIRequestType_POST;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_CreateBan_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_CreateBan_Endpoint);
 }
 
 // =========================================================== //
@@ -349,13 +331,7 @@ public int Native_GetJumpstats(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetJumpstats_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetJumpstats_Endpoint);
 }
 
 // =========================================================== //
@@ -398,13 +374,7 @@ public int Native_CreateJumpstat(Handle plugin, int numParams)
     hData.KeyRequired = true;
     hData.RequestType = GlobalAPIRequestType_POST;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_CreateJumpstat_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_CreateJumpstat_Endpoint);
 }
 
 // =========================================================== //
@@ -471,14 +441,7 @@ public int Native_GetJumpstatTop(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetJumpstatTop_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "jump_type", jumpType);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetJumpstatTop_Endpoint, "jump_type", jumpType);
 }
 
 // =========================================================== //
@@ -496,14 +459,7 @@ public int Native_GetJumpstatTop30(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetJumpstatTop30_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "jump_type", jumpType);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetJumpstatTop30_Endpoint, "jump_type", jumpType);
 }
 
 // =========================================================== //
@@ -544,13 +500,7 @@ public int Native_GetMaps(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetMaps_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetMaps_Endpoint);
 }
 
 // =========================================================== //
@@ -566,14 +516,7 @@ public int Native_GetMapById(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetMapById_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "id", .intValue = id);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpointInt(hData, GlobalAPI_GetMapById_Endpoint, "id", id);
 }
 
 // =========================================================== //
@@ -591,14 +534,7 @@ public int Native_GetMapByName(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetMapByName_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "map_name", name);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetMapByName_Endpoint, "map_name", name);
 }
 
 // =========================================================== //
@@ -613,13 +549,7 @@ public int Native_GetModes(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetModes_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetModes_Endpoint);
 }
 
 // =========================================================== //
@@ -635,14 +565,7 @@ public int Native_GetModeById(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetModeById_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "id", .intValue = id);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpointInt(hData, GlobalAPI_GetModeById_Endpoint, "id", id);
 }
 
 // =========================================================== //
@@ -660,14 +583,7 @@ public int Native_GetModeByName(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetModeByName_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "mode_name", name);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetModeByName_Endpoint, "mode_name", name);
 }
 
 // =========================================================== //
@@ -714,13 +630,7 @@ public int Native_GetPlayers(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetPlayers_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetPlayers_Endpoint);
 }
 
 // =========================================================== //
@@ -738,14 +648,7 @@ public int Native_GetPlayerBySteamId(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetPlayerBySteamId_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "steamid", steamId);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetPlayerBySteamId_Endpoint, "steamid", steamId);
 }
 
 // =========================================================== //
@@ -767,15 +670,7 @@ public int Native_GetPlayerBySteamIdAndIp(Handle plugin, int numParams)
     hData.KeyRequired = true;
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetPlayerBySteamIdAndIp_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "steamid", steamId);
-    FormatPathParam(requestUrl, sizeof(requestUrl), "ip", ip);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetPlayerBySteamIdAndIp_Endpoint, "steamid", steamId, "ip", ip);
 }
 
 // =========================================================== //
@@ -793,14 +688,7 @@ public int Native_GetPlayerAlts(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetPlayerAlts_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "steamid", steamId);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetPlayerAlts_Endpoint, "steamid", steamId);
 }
 
 // =========================================================== //
@@ -819,13 +707,7 @@ public int Native_GetBannedPlayers(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetBannedPlayers_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetBannedPlayers_Endpoint);
 }
 
 // =========================================================== //
@@ -862,13 +744,7 @@ public int Native_CreateRecord(Handle plugin, int numParams)
     hData.KeyRequired = true;
     hData.RequestType = GlobalAPIRequestType_POST;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_CreateRecord_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_CreateRecord_Endpoint);
 }
 
 // =========================================================== //
@@ -884,14 +760,7 @@ public int Native_GetRecordPlaceById(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetRecordPlaceById_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "id", .intValue = id);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpointInt(hData, GlobalAPI_GetRecordPlaceById_Endpoint, "id", id);
 }
 
 // =========================================================== //
@@ -957,13 +826,7 @@ public int Native_GetRecordsTop(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetRecordsTop_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetRecordsTop_Endpoint);
 }
 
 // =========================================================== //
@@ -1022,13 +885,7 @@ public int Native_GetRecordsTopRecent(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetRecordsTopRecent_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetRecordsTopRecent_Endpoint);
 }
 
 // =========================================================== //
@@ -1075,13 +932,7 @@ public int Native_GetRecordsTopWorldRecords(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetRecordsTopWorldRecords_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetRecordsTopWorldRecords_Endpoint);
 }
 
 // =========================================================== //
@@ -1097,14 +948,7 @@ public int Native_GetRecordById(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetRecordById_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "id", .intValue = id);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpointInt(hData, GlobalAPI_GetRecordById_Endpoint, "id", id);
 }
 
 // =========================================================== //
@@ -1146,13 +990,7 @@ public int Native_GetRecordsRecordFilter(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetRecordsRecordFilter_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetRecordsRecordFilter_Endpoint);
 }
 
 // =========================================================== //
@@ -1191,13 +1029,7 @@ public int Native_GetServers(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetServers_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetServers_Endpoint);
 }
 
 // =========================================================== //
@@ -1213,14 +1045,7 @@ public int Native_GetServerById(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetServerById_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "id", .intValue = id);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpointInt(hData, GlobalAPI_GetServerById_Endpoint, "id", id);
 }
 
 // =========================================================== //
@@ -1238,14 +1063,7 @@ public int Native_GetServersByName(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetServersByName_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "server_name", serverName);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetServersByName_Endpoint, "server_name", serverName);
 }
 
 // =========================================================== //
@@ -1265,13 +1083,7 @@ public int Native_GetServersOwned(Handle plugin, int numParams)
     hData.KeyRequired = true;
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetServersOwned_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetServersOwned_Endpoint);
 }
 
 // =========================================================== //
@@ -1341,13 +1153,7 @@ public int Native_GetPlayerRanks(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetPlayerRanks_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetPlayerRanks_Endpoint);
 }
 
 // =========================================================== //
@@ -1392,13 +1198,7 @@ public int Native_GetRecordFilters(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetRecordFilters_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetRecordFilters_Endpoint);
 }
 
 // =========================================================== //
@@ -1443,13 +1243,7 @@ public int Native_GetRecordFilterDistributions(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetRecordFilterDistributions_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetRecordFilterDistributions_Endpoint);
 }
 
 // =========================================================== //
@@ -1468,13 +1262,7 @@ public int Native_GetReplayList(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetReplayList_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetReplayList_Endpoint);
 }
 
 // =========================================================== //
@@ -1491,14 +1279,7 @@ public int Native_GetReplayByRecordId(Handle plugin, int numParams)
     hData.RequestType = GlobalAPIRequestType_GET;
     hData.AcceptType = GlobalAPIRequestAcceptType_OctetStream;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetReplayByRecordId_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "record_id", .intValue = recordId);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpointInt(hData, GlobalAPI_GetReplayByRecordId_Endpoint, "record_id", recordId);
 }
 
 // =========================================================== //
@@ -1515,14 +1296,7 @@ public int Native_GetReplayByReplayId(Handle plugin, int numParams)
     hData.RequestType = GlobalAPIRequestType_GET;
     hData.AcceptType = GlobalAPIRequestAcceptType_OctetStream;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetReplayByReplayId_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "replay_id", .intValue = replayId);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpointInt(hData, GlobalAPI_GetReplayByReplayId_Endpoint, "replay_id", replayId);
 }
 
 // =========================================================== //
@@ -1545,14 +1319,7 @@ public int Native_CreateReplayForRecordId(Handle plugin, int numParams)
     hData.RequestType = GlobalAPIRequestType_POST;
     hData.ContentType = GlobalAPIRequestContentType_OctetStream;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_CreateReplayForRecordId_Endpoint);
-    hData.AddEndpoint(requestUrl);
-
-    FormatPathParam(requestUrl, sizeof(requestUrl), "record_id", .intValue = recordId);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpointInt(hData, GlobalAPI_CreateReplayForRecordId_Endpoint, "record_id", recordId);
 }
 
 // =========================================================== //
@@ -1588,13 +1355,7 @@ public int Native_GetOverall(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
-    char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetOverall_Endpoint);
-
-    hData.AddEndpoint(requestUrl);
-    hData.AddUrl(requestUrl);
-
-    return GlobalAPI_SendRequest(hData);
+    return SendToEndpoint(hData, GlobalAPI_GetOverall_Endpoint);
 }
 
 // =========================================================== //
@@ -1612,11 +1373,28 @@ public int Native_GetTeam(Handle plugin, int numParams)
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
+    return SendToEndpoint(hData, GlobalAPI_GetTeam_Endpoint, "role", role);
+}
+
+// =====[ PRIVATE ]=====
+
+static bool SendToEndpointInt(GlobalAPIRequestData hData, const char[] endpoint, const char[] param, int value)
+{
+    char szValue[16];
+    IntToString(value, szValue, sizeof(szValue));
+
+    return SendToEndpoint(hData, endpoint, param, szValue);
+}
+
+static bool SendToEndpoint(GlobalAPIRequestData hData, const char[] endpoint, const char[] param1 = "", const char[] value1 = "",
+                            const char[] param2 = "", const char[] value2 = "")
+{
     char requestUrl[GlobalAPI_Max_QueryUrl_Length];
-    FormatRequestUrl(requestUrl, sizeof(requestUrl), GlobalAPI_GetTeam_Endpoint);
+    FormatEx(requestUrl, sizeof(requestUrl), "%s/%s", gC_baseUrl, endpoint);
     hData.AddEndpoint(requestUrl);
 
-    FormatPathParam(requestUrl, sizeof(requestUrl), "role", role);
+    FormatPathParam(requestUrl, sizeof(requestUrl), param1, value1);
+    FormatPathParam(requestUrl, sizeof(requestUrl), param2, value2);
     hData.AddUrl(requestUrl);
 
     return GlobalAPI_SendRequest(hData);
