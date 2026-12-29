@@ -44,8 +44,6 @@ static bool ReadAPIKeyFile(const char[] fileToRead)
 
 void Initialize()
 {
-    gC_baseUrl = gCV_Staging.BoolValue ? GlobalAPI_Staging_BaseUrl : GlobalAPI_BaseUrl;
-
     gB_IsInit = true;
     Call_Global_OnInitialized();
 }

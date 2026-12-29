@@ -11,5 +11,10 @@ void CreateConvars()
 
 void ConVarHook(ConVar convar, const char[] oldValue, const char[] newValue)
 {
-    gC_baseUrl = convar.BoolValue ? GlobalAPI_Staging_BaseUrl : GlobalAPI_BaseUrl;
+    UpdateBaseUrl();
+}
+
+void UpdateBaseUrl()
+{
+    gC_baseUrl = gCV_Staging.BoolValue ? GlobalAPI_Staging_BaseUrl : GlobalAPI_BaseUrl;
 }
