@@ -165,7 +165,7 @@ public int Native_GetBans(Handle plugin, int numParams)
     char banTypes[GlobalAPI_Max_QueryParam_Length];
     GetNativeString(3, banTypes, sizeof(banTypes));
 
-    char banTypesList[GlobalAPI_Max_QueryParam_Length * GlobalAPI_Max_QueryParam_Array_Length];
+    char banTypesList[GlobalAPI_Max_QueryParams_Length];
     GetNativeString(4, banTypesList, sizeof(banTypesList));
 
     bool isExpired = GetNativeCell(5);
@@ -273,10 +273,10 @@ public int Native_GetJumpstats(Handle plugin, int numParams)
     char jumpType[GlobalAPI_Max_QueryParam_Length];
     GetNativeString(7, jumpType, sizeof(jumpType));
 
-    char steamId64List[GlobalAPI_Max_QueryParam_Length * GlobalAPI_Max_QueryParam_Array_Length];
+    char steamId64List[GlobalAPI_Max_QueryParams_Length];
     GetNativeString(8, steamId64List, sizeof(steamId64List));
 
-    char jumpTypeList[GlobalAPI_Max_QueryParam_Length * GlobalAPI_Max_QueryParam_Array_Length];
+    char jumpTypeList[GlobalAPI_Max_QueryParams_Length];
     GetNativeString(9, jumpTypeList, sizeof(jumpTypeList));
 
     float greaterThanDistance = GetNativeCell(10);
@@ -386,10 +386,10 @@ public int Native_GetJumpstatTop(Handle plugin, int numParams)
     char steamId[GlobalAPI_Max_QueryParam_Length];
     GetNativeString(7, steamId, sizeof(steamId));
 
-    char steamId64List[GlobalAPI_Max_QueryParam_Length * GlobalAPI_Max_QueryParam_Array_Length];
+    char steamId64List[GlobalAPI_Max_QueryParams_Length];
     GetNativeString(8, steamId64List, sizeof(steamId64List));
 
-    char jumpTypeList[GlobalAPI_Max_QueryParam_Length * GlobalAPI_Max_QueryParam_Array_Length];
+    char jumpTypeList[GlobalAPI_Max_QueryParams_Length];
     GetNativeString(9, jumpTypeList, sizeof(jumpTypeList));
 
     float greaterThanDistance = GetNativeCell(10);
@@ -592,7 +592,7 @@ public int Native_GetPlayers(Handle plugin, int numParams)
     char ip[GlobalAPI_Max_QueryParam_Length];
     GetNativeString(6, ip, sizeof(ip));
 
-    char steamId64List[GlobalAPI_Max_QueryParam_Length * GlobalAPI_Max_QueryParam_Array_Length];
+    char steamId64List[GlobalAPI_Max_QueryParams_Length];
     GetNativeString(7, steamId64List, sizeof(steamId64List));
 
     GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
@@ -722,7 +722,7 @@ public int Native_GetRecordsTop(Handle plugin, int numParams)
     int tickRate = GetNativeCell(7);
     int stage = GetNativeCell(8);
 
-    char modes[GlobalAPI_Max_QueryParam_Length * GlobalAPI_Max_QueryParam_Array_Length];
+    char modes[GlobalAPI_Max_QueryParams_Length];
     GetNativeString(9, modes, sizeof(modes));
 
     bool hasTeleports = GetNativeCell(10);
@@ -773,7 +773,7 @@ public int Native_GetRecordsTopRecent(Handle plugin, int numParams)
     int tickRate = GetNativeCell(7);
     int stage = GetNativeCell(8);
 
-    char modes[GlobalAPI_Max_QueryParam_Length * GlobalAPI_Max_QueryParam_Array_Length];
+    char modes[GlobalAPI_Max_QueryParams_Length];
     GetNativeString(9, modes, sizeof(modes));
 
     int placeTopAtLeast = GetNativeCell(10);
@@ -818,21 +818,6 @@ public int Native_GetRecordsTopWorldRecords(Handle plugin, int numParams)
     Function callback = GetNativeCell(1);
     any data = GetNativeCell(2);
 
-    int ids[GlobalAPI_Max_QueryParam_Array_Length];
-    int idsLength = GetNativeIntArray(3, 4, ids, sizeof(ids));
-
-    int mapIds[GlobalAPI_Max_QueryParam_Array_Length];
-    int mapIdsLength = GetNativeIntArray(5, 6, mapIds, sizeof(mapIds));
-
-    int stages[GlobalAPI_Max_QueryParam_Array_Length];
-    int stagesLength = GetNativeIntArray(7, 8, stages, sizeof(stages));
-
-    int modeIds[GlobalAPI_Max_QueryParam_Array_Length];
-    int modeIdsLength = GetNativeIntArray(9, 10, modeIds, sizeof(modeIds));
-
-    int tickRates[GlobalAPI_Max_QueryParam_Array_Length];
-    int tickRatesLength = GetNativeIntArray(11, 12, tickRates, sizeof(tickRates));
-
     bool hasTeleports = GetNativeCell(13);
 
     char mapTag[GlobalAPI_Max_QueryParam_Length];
@@ -842,11 +827,11 @@ public int Native_GetRecordsTopWorldRecords(Handle plugin, int numParams)
     int limit = GetNativeCell(16);
 
     GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
-    hData.AddIntArray("ids", ids, idsLength);
-    hData.AddIntArray("map_ids", mapIds, mapIdsLength);
-    hData.AddIntArray("stages", stages, stagesLength);
-    hData.AddIntArray("mode_ids", modeIds, modeIdsLength);
-    hData.AddIntArray("tickrates", tickRates, tickRatesLength);
+    AddNativeIntArray(hData, "ids", 3, 4);
+    AddNativeIntArray(hData, "map_ids", 5, 6);
+    AddNativeIntArray(hData, "stages", 7, 8);
+    AddNativeIntArray(hData, "mode_ids", 9, 10);
+    AddNativeIntArray(hData, "tickrates", 11, 12);
     hData.AddBool("has_teleports", hasTeleports);
     hData.AddString("mapTag", mapTag);
     hData.AddNum("offset", offset);
@@ -943,23 +928,8 @@ public int Native_GetPlayerRanks(Handle plugin, int numParams)
     float ratingGreaterThan = GetNativeCell(5);
     int finishesGreaterThan = GetNativeCell(6);
 
-    char steamId64List[GlobalAPI_Max_QueryParam_Length * GlobalAPI_Max_QueryParam_Array_Length];
+    char steamId64List[GlobalAPI_Max_QueryParams_Length];
     GetNativeString(7, steamId64List, sizeof(steamId64List));
-
-    int recordFilterIds[GlobalAPI_Max_QueryParam_Array_Length];
-    int recordFilterIdsLength = GetNativeIntArray(8, 9, recordFilterIds, sizeof(recordFilterIds));
-
-    int mapIds[GlobalAPI_Max_QueryParam_Array_Length];
-    int mapIdsLength = GetNativeIntArray(10, 11, mapIds, sizeof(mapIds));
-
-    int stages[GlobalAPI_Max_QueryParam_Array_Length];
-    int stagesLength = GetNativeIntArray(12, 13, stages, sizeof(stages));
-
-    int modeIds[GlobalAPI_Max_QueryParam_Array_Length];
-    int modeIdsLength = GetNativeIntArray(14, 15, modeIds, sizeof(modeIds));
-
-    int tickRates[GlobalAPI_Max_QueryParam_Array_Length];
-    int tickRatesLength = GetNativeIntArray(16, 17, tickRates, sizeof(tickRates));
 
     bool hasTeleports = GetNativeCell(18);
     int offset = GetNativeCell(19);
@@ -970,19 +940,25 @@ public int Native_GetPlayerRanks(Handle plugin, int numParams)
     hData.AddFloat("average_greater_than", averageGreaterThan);
     hData.AddFloat("rating_greater_than", ratingGreaterThan);
     hData.AddNum("finishes_greater_than", finishesGreaterThan);
-    hData.AddIntArray("record_filter_ids", recordFilterIds, recordFilterIdsLength);
-    hData.AddIntArray("map_ids", mapIds, mapIdsLength);
-    hData.AddIntArray("stages", stages, stagesLength);
-    hData.AddIntArray("mode_ids", modeIds, modeIdsLength);
-    hData.AddIntArray("tickrates", tickRates, tickRatesLength);
+    AddNativeIntArray(hData, "record_filter_ids", 8, 9);
+    AddNativeIntArray(hData, "map_ids", 10, 11);
+    AddNativeIntArray(hData, "stages", 12, 13);
+    AddNativeIntArray(hData, "mode_ids", 14, 15);
+    AddNativeIntArray(hData, "tickrates", 16, 17);
     hData.AddBool("has_teleports", hasTeleports);
     hData.AddNum("offset", offset);
     hData.AddNum("limit", limit);
 
     // Add comma-separated steamid64s
-    char steamId64s[GlobalAPI_Max_QueryParam_Array_Length][GlobalAPI_Max_QueryParam_Length];
+    int maxCount = 1;
+    for (int i = 0; steamId64List[i] != '\0'; i++)
+    {
+        maxCount += view_as<int>(steamId64List[i] == ',');
+    }
+
+    char[][] steamId64s = new char[maxCount][GlobalAPI_Max_QueryParam_Length];
     // The API rejects an empty "steamid64s="
-    int count = steamId64List[0] == '\0' ? 0 : ExplodeString(steamId64List, ",", steamId64s, sizeof(steamId64s), sizeof(steamId64s[]));
+    int count = steamId64List[0] == '\0' ? 0 : ExplodeString(steamId64List, ",", steamId64s, maxCount, GlobalAPI_Max_QueryParam_Length);
 
     hData.AddStringArray("steamid64s", steamId64s, count);
 
@@ -999,21 +975,6 @@ public int Native_GetRecordFilters(Handle plugin, int numParams)
     Function callback = GetNativeCell(1);
     any data = GetNativeCell(2);
 
-    int ids[GlobalAPI_Max_QueryParam_Array_Length];
-    int idsLength = GetNativeIntArray(3, 4, ids, sizeof(ids));
-
-    int mapIds[GlobalAPI_Max_QueryParam_Array_Length];
-    int mapIdsLength = GetNativeIntArray(5, 6, mapIds, sizeof(mapIds));
-
-    int stages[GlobalAPI_Max_QueryParam_Array_Length];
-    int stagesLength = GetNativeIntArray(7, 8, stages, sizeof(stages));
-
-    int modeIds[GlobalAPI_Max_QueryParam_Array_Length];
-    int modeIdsLength = GetNativeIntArray(9, 10, modeIds, sizeof(modeIds));
-
-    int tickRates[GlobalAPI_Max_QueryParam_Array_Length];
-    int tickRatesLength = GetNativeIntArray(11, 12, tickRates, sizeof(tickRates));
-
     bool hasTeleports = GetNativeCell(13);
     bool isOverall = GetNativeCell(14);
 
@@ -1021,11 +982,11 @@ public int Native_GetRecordFilters(Handle plugin, int numParams)
     int limit = GetNativeCell(16);
 
     GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
-    hData.AddIntArray("ids", ids, idsLength);
-    hData.AddIntArray("map_ids", mapIds, mapIdsLength);
-    hData.AddIntArray("stages", stages, stagesLength);
-    hData.AddIntArray("mode_ids", modeIds, modeIdsLength);
-    hData.AddIntArray("tickrates", tickRates, tickRatesLength);
+    AddNativeIntArray(hData, "ids", 3, 4);
+    AddNativeIntArray(hData, "map_ids", 5, 6);
+    AddNativeIntArray(hData, "stages", 7, 8);
+    AddNativeIntArray(hData, "mode_ids", 9, 10);
+    AddNativeIntArray(hData, "tickrates", 11, 12);
     hData.AddBool("has_teleports", hasTeleports);
     hData.AddBool("is_overall", isOverall);
     hData.AddNum("offset", offset);
@@ -1044,21 +1005,6 @@ public int Native_GetRecordFilterDistributions(Handle plugin, int numParams)
     Function callback = GetNativeCell(1);
     any data = GetNativeCell(2);
 
-    int ids[GlobalAPI_Max_QueryParam_Array_Length];
-    int idsLength = GetNativeIntArray(3, 4, ids, sizeof(ids));
-
-    int mapIds[GlobalAPI_Max_QueryParam_Array_Length];
-    int mapIdsLength = GetNativeIntArray(5, 6, mapIds, sizeof(mapIds));
-
-    int stages[GlobalAPI_Max_QueryParam_Array_Length];
-    int stagesLength = GetNativeIntArray(7, 8, stages, sizeof(stages));
-
-    int modeIds[GlobalAPI_Max_QueryParam_Array_Length];
-    int modeIdsLength = GetNativeIntArray(9, 10, modeIds, sizeof(modeIds));
-
-    int tickRates[GlobalAPI_Max_QueryParam_Array_Length];
-    int tickRatesLength = GetNativeIntArray(11, 12, tickRates, sizeof(tickRates));
-
     bool hasTeleports = GetNativeCell(13);
     bool isOverall = GetNativeCell(14);
 
@@ -1066,11 +1012,11 @@ public int Native_GetRecordFilterDistributions(Handle plugin, int numParams)
     int limit = GetNativeCell(16);
 
     GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
-    hData.AddIntArray("ids", ids, idsLength);
-    hData.AddIntArray("map_ids", mapIds, mapIdsLength);
-    hData.AddIntArray("stages", stages, stagesLength);
-    hData.AddIntArray("mode_ids", modeIds, modeIdsLength);
-    hData.AddIntArray("tickrates", tickRates, tickRatesLength);
+    AddNativeIntArray(hData, "ids", 3, 4);
+    AddNativeIntArray(hData, "map_ids", 5, 6);
+    AddNativeIntArray(hData, "stages", 7, 8);
+    AddNativeIntArray(hData, "mode_ids", 9, 10);
+    AddNativeIntArray(hData, "tickrates", 11, 12);
     hData.AddBool("has_teleports", hasTeleports);
     hData.AddBool("is_overall", isOverall);
     hData.AddNum("offset", offset);
@@ -1179,4 +1125,19 @@ static bool SendToEndpoint(GlobalAPIRequestData hData, const char[] endpoint, co
     hData.AddUrl(requestUrl);
 
     return GlobalAPI_SendRequest(hData);
+}
+
+static void AddNativeIntArray(GlobalAPIRequestData hData, const char[] key, int arrayParam, int lengthParam)
+{
+    int length = GetNativeCell(lengthParam);
+
+    if (length <= 0)
+    {
+        hData.SetDefault(key);
+        return;
+    }
+
+    int[] values = new int[length];
+    GetNativeArray(arrayParam, values, length);
+    hData.AddIntArray(key, values, length);
 }
