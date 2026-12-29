@@ -68,11 +68,7 @@ void CallForward_NoResponse(GlobalAPIRequestData hData)
     Handle hFwd = hData.Callback;
 
     CallForward(hFwd, null, hData, data);
-
-    // Cleanup
-    json_cleanup_and_delete(hData);
-
-    delete hFwd;
+    CleanupRequestData(hData);
 }
 
 GlobalAPIRequestData CreateRequestData(Handle plugin, Function callback, any data)
@@ -92,7 +88,6 @@ GlobalAPIRequestData CreateRequestData(Handle plugin, Function callback, any dat
     return hData;
 }
 
-// For requests that never started, nothing else will free these
 void CleanupRequestData(GlobalAPIRequestData hData)
 {
     Handle hFwd = hData.Callback;
