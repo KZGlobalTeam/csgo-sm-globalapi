@@ -50,30 +50,16 @@ void Initialize()
     Call_Global_OnInitialized();
 }
 
-bool FormatRequestUrl(char[] buffer, int maxlength, char[] endpoint)
-{
-    return Format(buffer, maxlength, "%s/%s", gC_baseUrl, endpoint) > 0;
-}
-
-void FormatPathParam(char[] buffer, int maxlength, char[] param, char[] value = "", int intValue = -1)
+void FormatPathParam(char[] buffer, int maxlength, const char[] param, const char[] value)
 {
     char paramKey[128];
     Format(paramKey, sizeof(paramKey), "{%s}", param);
 
-    if (intValue != -1)
-    {
-        char tempBuffer[64];
-        IntToString(intValue, tempBuffer, sizeof(tempBuffer));
-        ReplaceString(buffer, maxlength, paramKey, tempBuffer);
-    }
-    else
-    {
-        int encodedLength = (strlen(value) * 3) + 1;
-        char[] encodedValue = new char[encodedLength];
-        GlobalAPI_URLEncode(value, encodedValue, encodedLength);
+    int encodedLength = (strlen(value) * 3) + 1;
+    char[] encodedValue = new char[encodedLength];
+    GlobalAPI_URLEncode(value, encodedValue, encodedLength);
 
-        ReplaceString(buffer, maxlength, paramKey, encodedValue);
-    }
+    ReplaceString(buffer, maxlength, paramKey, encodedValue);
 }
 
 // This could be failure, or just success with no response body
