@@ -1,7 +1,6 @@
+// Keeps the current key when no other is found
 bool ReadAPIKey()
 {
-    gC_apiKey[0] = '\0';
-
     char fileToRead[PLATFORM_MAX_PATH] = "cfg/sourcemod/globalapi-key.cfg";
     if (!FileExists(fileToRead))
     {
@@ -21,17 +20,25 @@ bool ReadAPIKey()
         return false;
     }
 
-    file.ReadLine(gC_apiKey, sizeof(gC_apiKey));
+    char apiKey[GlobalAPI_Max_APIKey_Length];
+    file.ReadLine(apiKey, sizeof(apiKey));
     delete file;
 
     // Some editors save the file with a UTF-8 BOM
-    if ((gC_apiKey[0] & 0xFF) == 0xEF && (gC_apiKey[1] & 0xFF) == 0xBB && (gC_apiKey[2] & 0xFF) == 0xBF)
+    if ((apiKey[0] & 0xFF) == 0xEF && (apiKey[1] & 0xFF) == 0xBB && (apiKey[2] & 0xFF) == 0xBF)
     {
-        strcopy(gC_apiKey, sizeof(gC_apiKey), gC_apiKey[3]);
+        strcopy(apiKey, sizeof(apiKey), apiKey[3]);
     }
 
-    TrimString(gC_apiKey);
-    return !StrEqual(gC_apiKey, "");
+    TrimString(apiKey);
+
+    if (StrEqual(apiKey, ""))
+    {
+        return false;
+    }
+
+    gC_apiKey = apiKey;
+    return true;
 }
 
 void Initialize()
