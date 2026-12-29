@@ -7,6 +7,8 @@ bool HTTPPost(GlobalAPIRequestData hData)
 
     if (request == null)
     {
+        LogError("[GlobalAPI] Could not create request to \"%s\"", requestUrl);
+
         CleanupRequestData(hData);
         return false;
     }
