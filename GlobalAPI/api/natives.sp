@@ -36,6 +36,8 @@ void CreateNatives()
     CreateNative("GlobalAPI_GetPlayers", Native_GetPlayers);
     CreateNative("GlobalAPI_GetPlayerBySteamId", Native_GetPlayerBySteamId);
     CreateNative("GlobalAPI_GetPlayerBySteamIdAndIp", Native_GetPlayerBySteamIdAndIp);
+    CreateNative("GlobalAPI_GetPlayerAlts", Native_GetPlayerAlts);
+    CreateNative("GlobalAPI_GetBannedPlayers", Native_GetBannedPlayers);
 
     // Records
     CreateNative("GlobalAPI_CreateRecord", Native_CreateRecord);
@@ -43,11 +45,14 @@ void CreateNatives()
     CreateNative("GlobalAPI_GetRecordsTop", Native_GetRecordsTop);
     CreateNative("GlobalAPI_GetRecordsTopRecent", Native_GetRecordsTopRecent);
     CreateNative("GlobalAPI_GetRecordsTopWorldRecords", Native_GetRecordsTopWorldRecords);
+    CreateNative("GlobalAPI_GetRecordById", Native_GetRecordById);
+    CreateNative("GlobalAPI_GetRecordsRecordFilter", Native_GetRecordsRecordFilter);
 
     // Servers
     CreateNative("GlobalAPI_GetServers", Native_GetServers);
     CreateNative("GlobalAPI_GetServerById", Native_GetServerById);
     CreateNative("GlobalAPI_GetServersByName", Native_GetServersByName);
+    CreateNative("GlobalAPI_GetServersOwned", Native_GetServersOwned);
 
     // Ranks
     CreateNative("GlobalAPI_GetPlayerRanks", Native_GetPlayerRanks);
@@ -61,6 +66,12 @@ void CreateNatives()
     CreateNative("GlobalAPI_GetReplayByRecordId", Native_GetReplayByRecordId);
     CreateNative("GlobalAPI_GetReplayByReplayId", Native_GetReplayByReplayId);
     CreateNative("GlobalAPI_CreateReplayForRecordId", Native_CreateReplayForRecordId);
+
+    // Overall
+    CreateNative("GlobalAPI_GetOverall", Native_GetOverall);
+
+    // Team
+    CreateNative("GlobalAPI_GetTeam", Native_GetTeam);
 }
 
 // =========================================================== //
@@ -380,12 +391,27 @@ public int Native_GetModeByName(Handle plugin, int numParams)
 #define GlobalAPI_GetPlayers_Endpoint "players"
 public int Native_GetPlayers(Handle plugin, int numParams)
 {
+    char name[GlobalAPI_Max_QueryParam_Length * 4];
+    int offset = DEFAULT_INT;
+    int limit = DEFAULT_INT;
+
+    // Plugins compiled with the 2.1.0 include pass 7 parameters
+    if (numParams >= 10)
+    {
+        GetNativeString(8, name, sizeof(name));
+        offset = GetNativeCell(9);
+        limit = GetNativeCell(10);
+    }
+
     GlobalAPIRequestData hData = CreateRequestData(plugin);
     AddNativeString(hData, "steam_id", 3);
     hData.AddBool("is_banned", GetNativeCell(4));
     hData.AddNum("total_records", GetNativeCell(5));
     AddNativeString(hData, "ip", 6);
     AddNativeString(hData, "steamid64_list", 7, GlobalAPI_Max_QueryParams_Length);
+    hData.AddString("name", name);
+    hData.AddNum("offset", offset);
+    hData.AddNum("limit", limit);
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
@@ -428,6 +454,34 @@ public int Native_GetPlayerBySteamIdAndIp(Handle plugin, int numParams)
 
 // =========================================================== //
 
+#define GlobalAPI_GetPlayerAlts_Endpoint "players/steamid/{steamid}/alts"
+public int Native_GetPlayerAlts(Handle plugin, int numParams)
+{
+    char steamId[GlobalAPI_Max_QueryParam_Length];
+    GetNativeString(3, steamId, sizeof(steamId));
+
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
+
+    hData.RequestType = GlobalAPIRequestType_GET;
+
+    return SendToEndpoint(hData, GlobalAPI_GetPlayerAlts_Endpoint, "steamid", steamId);
+}
+
+// =========================================================== //
+
+#define GlobalAPI_GetBannedPlayers_Endpoint "players/get_banned_players/steamid"
+public int Native_GetBannedPlayers(Handle plugin, int numParams)
+{
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
+    AddNativeString(hData, "steamids", 3, GlobalAPI_Max_QueryParams_Length);
+
+    hData.RequestType = GlobalAPIRequestType_GET;
+
+    return SendToEndpoint(hData, GlobalAPI_GetBannedPlayers_Endpoint);
+}
+
+// =========================================================== //
+
 #define GlobalAPI_CreateRecord_Endpoint "records"
 public int Native_CreateRecord(Handle plugin, int numParams)
 {
@@ -465,6 +519,18 @@ public int Native_GetRecordPlaceById(Handle plugin, int numParams)
 #define GlobalAPI_GetRecordsTop_Endpoint "records/top"
 public int Native_GetRecordsTop(Handle plugin, int numParams)
 {
+    int serverId = DEFAULT_INT;
+    bool isOverall = DEFAULT_BOOL;
+    int recordFilterId = DEFAULT_INT;
+
+    // Plugins compiled with the 2.1.0 include pass 13 parameters
+    if (numParams >= 16)
+    {
+        serverId = GetNativeCell(14);
+        isOverall = GetNativeCell(15);
+        recordFilterId = GetNativeCell(16);
+    }
+
     GlobalAPIRequestData hData = CreateRequestData(plugin);
     AddNativeString(hData, "steam_id", 3);
     AddNativeString(hData, "steamid64", 4);
@@ -477,6 +543,9 @@ public int Native_GetRecordsTop(Handle plugin, int numParams)
     AddNativeString(hData, "player_name", 11, GlobalAPI_Max_QueryParam_Length * 4);
     hData.AddNum("offset", GetNativeCell(12));
     hData.AddNum("limit", GetNativeCell(13));
+    hData.AddNum("server_id", serverId);
+    hData.AddBool("overall", isOverall);
+    hData.AddNum("record_filter_id", recordFilterId);
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
@@ -523,6 +592,35 @@ public int Native_GetRecordsTopWorldRecords(Handle plugin, int numParams)
     hData.RequestType = GlobalAPIRequestType_GET;
 
     return SendToEndpoint(hData, GlobalAPI_GetRecordsTopWorldRecords_Endpoint);
+}
+
+// =========================================================== //
+
+#define GlobalAPI_GetRecordById_Endpoint "records/{id}"
+public int Native_GetRecordById(Handle plugin, int numParams)
+{
+    int id = GetNativeCell(3);
+
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
+
+    hData.RequestType = GlobalAPIRequestType_GET;
+
+    return SendToEndpointInt(hData, GlobalAPI_GetRecordById_Endpoint, "id", id);
+}
+
+// =========================================================== //
+
+#define GlobalAPI_GetRecordsRecordFilter_Endpoint "records/record_filter"
+public int Native_GetRecordsRecordFilter(Handle plugin, int numParams)
+{
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
+    AddRecordFilters(hData);
+    hData.AddNum("offset", GetNativeCell(14));
+    hData.AddNum("limit", GetNativeCell(15));
+
+    hData.RequestType = GlobalAPIRequestType_GET;
+
+    return SendToEndpoint(hData, GlobalAPI_GetRecordsRecordFilter_Endpoint);
 }
 
 // =========================================================== //
@@ -576,11 +674,34 @@ public int Native_GetServersByName(Handle plugin, int numParams)
 
 // =========================================================== //
 
+#define GlobalAPI_GetServersOwned_Endpoint "servers/owned"
+public int Native_GetServersOwned(Handle plugin, int numParams)
+{
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
+    hData.AddNum("offset", GetNativeCell(3));
+    hData.AddNum("limit", GetNativeCell(4));
+
+    hData.KeyRequired = true;
+    hData.RequestType = GlobalAPIRequestType_GET;
+
+    return SendToEndpoint(hData, GlobalAPI_GetServersOwned_Endpoint);
+}
+
+// =========================================================== //
+
 #define GlobalAPI_GetPlayerRanks_Endpoint "player_ranks"
 public int Native_GetPlayerRanks(Handle plugin, int numParams)
 {
     char steamId64List[GlobalAPI_Max_QueryParams_Length];
     GetNativeString(7, steamId64List, sizeof(steamId64List));
+
+    char mapTag[GlobalAPI_Max_QueryParam_Length];
+
+    // Plugins compiled with the 2.1.0 include pass 20 parameters
+    if (numParams >= 21)
+    {
+        GetNativeString(21, mapTag, sizeof(mapTag));
+    }
 
     GlobalAPIRequestData hData = CreateRequestData(plugin);
     hData.AddNum("points_greater_than", GetNativeCell(3));
@@ -595,6 +716,7 @@ public int Native_GetPlayerRanks(Handle plugin, int numParams)
     hData.AddBool("has_teleports", GetNativeCell(18));
     hData.AddNum("offset", GetNativeCell(19));
     hData.AddNum("limit", GetNativeCell(20));
+    hData.AddString("mapTag", mapTag);
 
     // Add comma-separated steamid64s
     int maxCount = 1;
@@ -703,6 +825,39 @@ public int Native_CreateReplayForRecordId(Handle plugin, int numParams)
     hData.ContentType = GlobalAPIRequestContentType_OctetStream;
 
     return SendToEndpointInt(hData, GlobalAPI_CreateReplayForRecordId_Endpoint, "record_id", recordId);
+}
+
+// =========================================================== //
+
+#define GlobalAPI_GetOverall_Endpoint "overall"
+public int Native_GetOverall(Handle plugin, int numParams)
+{
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
+    AddNativeIntArray(hData, "map_ids", 3, 4);
+    AddNativeIntArray(hData, "mode_ids", 5, 6);
+    AddNativeIntArray(hData, "stages", 7, 8);
+    AddNativeIntArray(hData, "tickrates", 9, 10);
+    hData.AddNum("offset", GetNativeCell(11));
+    hData.AddNum("limit", GetNativeCell(12));
+
+    hData.RequestType = GlobalAPIRequestType_GET;
+
+    return SendToEndpoint(hData, GlobalAPI_GetOverall_Endpoint);
+}
+
+// =========================================================== //
+
+#define GlobalAPI_GetTeam_Endpoint "team/{role}"
+public int Native_GetTeam(Handle plugin, int numParams)
+{
+    char role[GlobalAPI_Max_QueryParam_Length];
+    GetNativeString(3, role, sizeof(role));
+
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
+
+    hData.RequestType = GlobalAPIRequestType_GET;
+
+    return SendToEndpoint(hData, GlobalAPI_GetTeam_Endpoint, "role", role);
 }
 
 // =====[ PRIVATE ]=====

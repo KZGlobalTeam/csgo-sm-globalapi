@@ -521,6 +521,9 @@ native bool GlobalAPI_GetModeByName(OnAPICallFinished callback = INVALID_FUNCTIO
  * @param totalRecords  Total records to query
  * @param ipAddress     IP address to query
  * @param steamId64List -Unsupported at the moment-
+ * @param name          Player name to query
+ * @param offset        Offset of the dataset to query
+ * @param limit         Amount of items returned for the query
  * @return              Whether request was successfully sent
  */
 native bool GlobalAPI_GetPlayers(
@@ -530,7 +533,10 @@ native bool GlobalAPI_GetPlayers(
     bool isBanned = DEFAULT_BOOL,
     int totalRecords = DEFAULT_INT,
     const char[] ipAddress = DEFAULT_STRING,
-    const char[] steamId64List = DEFAULT_STRING
+    const char[] steamId64List = DEFAULT_STRING,
+    const char[] name = DEFAULT_STRING,
+    int offset = DEFAULT_INT,
+    int limit = DEFAULT_INT
 );
 
 /**
@@ -558,6 +564,26 @@ native bool GlobalAPI_GetPlayerBySteamIdAndIp(
     const char[] steamId,
     const char[] ipAddress
 );
+
+/**
+ * Starts a GET HTTP Request to /api/{version}/players/steamid/{steamid}/alts
+ *
+ * @param callback      Callback when request has finished
+ * @param data          Optional data to pass
+ * @param steamId       SteamID2 to query
+ * @return              Whether request was successfully sent
+ */
+native bool GlobalAPI_GetPlayerAlts(OnAPICallFinished callback = INVALID_FUNCTION, any data = DEFAULT_DATA, const char[] steamId);
+
+/**
+ * Starts a GET HTTP Request to /api/{version}/players/get_banned_players/steamid
+ *
+ * @param callback      Callback when request has finished
+ * @param data          Optional data to pass
+ * @param steamIds      SteamID2 to query, SteamID64 finds nothing
+ * @return              Whether request was successfully sent
+ */
+native bool GlobalAPI_GetBannedPlayers(OnAPICallFinished callback = INVALID_FUNCTION, any data = DEFAULT_DATA, const char[] steamIds);
 
 /**
  * Starts a POST HTTP Request to /api/{version}/records
@@ -600,20 +626,23 @@ native bool GlobalAPI_GetRecordPlaceById(OnAPICallFinished callback = INVALID_FU
 /**
  * Starts a GET HTTP Request to /api/{version}/records/top
  *
- * @param callback      Callback when request has finished
- * @param data          Optional data to pass
- * @param steamId       SteamID2 to query
- * @param steamId64     SteamID64 to query
- * @param mapId         Map id to query
- * @param mapName       Map name to query
- * @param tickRate      Tickrate to query
- * @param stage         Stage to query
- * @param modes         Mode(s) to query
- * @param hasTeleports  Whether to query for hasTeleports or not
- * @param playerName    Player name to query
- * @param offset        Offset of the dataset to query
- * @param limit         Amount of items returned for the query
- * @return              Whether request was successfully sent
+ * @param callback       Callback when request has finished
+ * @param data           Optional data to pass
+ * @param steamId        SteamID2 to query
+ * @param steamId64      SteamID64 to query
+ * @param mapId          Map id to query
+ * @param mapName        Map name to query
+ * @param tickRate       Tickrate to query
+ * @param stage          Stage to query
+ * @param modes          Mode(s) to query
+ * @param hasTeleports   Whether to query for hasTeleports or not
+ * @param playerName     Player name to query
+ * @param offset         Offset of the dataset to query
+ * @param limit          Amount of items returned for the query
+ * @param serverId       Server id to query
+ * @param isOverall      Whether to query for overall or not
+ * @param recordFilterId Record filter id to query
+ * @return               Whether request was successfully sent
  */
 native bool GlobalAPI_GetRecordsTop(
     OnAPICallFinished callback = INVALID_FUNCTION,
@@ -628,7 +657,10 @@ native bool GlobalAPI_GetRecordsTop(
     bool hasTeleports = DEFAULT_BOOL,
     const char[] playerName = DEFAULT_STRING,
     int offset = DEFAULT_INT,
-    int limit = DEFAULT_INT
+    int limit = DEFAULT_INT,
+    int serverId = DEFAULT_INT,
+    bool isOverall = DEFAULT_BOOL,
+    int recordFilterId = DEFAULT_INT
 );
 
 /**
@@ -707,6 +739,50 @@ native bool GlobalAPI_GetRecordsTopWorldRecords(
 );
 
 /**
+ * Starts a GET HTTP Request to /api/{version}/records/{id}
+ *
+ * @param callback      Callback when request has finished
+ * @param data          Optional data to pass
+ * @param id            Record id to query
+ * @return              Whether request was successfully sent
+ */
+native bool GlobalAPI_GetRecordById(OnAPICallFinished callback = INVALID_FUNCTION, any data = DEFAULT_DATA, int id);
+
+/**
+ * Starts a GET HTTP Request to /api/{version}/records/record_filter
+ *
+ * @note                  The response is a single JSON_Object, not an array
+ * @param callback        Callback when request has finished
+ * @param data            Optional data to pass
+ * @param ids             Array of ids to query
+ * @param idsLength       Length of the ids array
+ * @param mapIds          Array of map ids to query
+ * @param mapIdsLength    Length of the map ids array
+ * @param stages          Array of stages to query
+ * @param stagesLength    Length of the stages array
+ * @param modeIds         Array of mode ids to query
+ * @param modeIdsLength   Length of the mode ids array
+ * @param tickRates       Array of tickrates to query
+ * @param tickRatesLength Length of the tickrates array
+ * @param hasTeleports    Whether to query for hasTeleports or not
+ * @param offset          Offset of the dataset to query
+ * @param limit           Amount of items returned for the query
+ * @return                Whether request was successfully sent
+ */
+native bool GlobalAPI_GetRecordsRecordFilter(
+    OnAPICallFinished callback = INVALID_FUNCTION,
+    any data = DEFAULT_DATA,
+    int[] ids = DEFAULT_INT_ARRAY, int idsLength = DEFAULT_INT,
+    int[] mapIds = DEFAULT_INT_ARRAY, int mapIdsLength = DEFAULT_INT,
+    int[] stages = DEFAULT_INT_ARRAY, int stagesLength = DEFAULT_INT,
+    int[] modeIds = DEFAULT_INT_ARRAY, int modeIdsLength = DEFAULT_INT,
+    int[] tickRates = DEFAULT_INT_ARRAY, int tickRatesLength = DEFAULT_INT,
+    bool hasTeleports = DEFAULT_BOOL,
+    int offset = DEFAULT_INT,
+    int limit = DEFAULT_INT
+);
+
+/**
  * Starts a GET HTTP Request to /api/{version}/servers
  *
  * @param callback          Callback when request has finished
@@ -755,6 +831,22 @@ native bool GlobalAPI_GetServerById(OnAPICallFinished callback = INVALID_FUNCTIO
 native bool GlobalAPI_GetServersByName(OnAPICallFinished callback = INVALID_FUNCTION, any data = DEFAULT_DATA, const char[] serverName);
 
 /**
+ * Starts a GET HTTP Request to /api/{version}/servers/owned
+ *
+ * @param callback      Callback when request has finished
+ * @param data          Optional data to pass
+ * @param offset        Offset of the dataset to query
+ * @param limit         Amount of items returned for the query
+ * @return              Whether request was successfully sent
+ */
+native bool GlobalAPI_GetServersOwned(
+    OnAPICallFinished callback = INVALID_FUNCTION,
+    any data = DEFAULT_DATA,
+    int offset = DEFAULT_INT,
+    int limit = DEFAULT_INT
+);
+
+/**
  * Starts a GET HTTP Request to /api/{version}/player_ranks
  *
  * @param callback              Callback when request has finished
@@ -777,6 +869,7 @@ native bool GlobalAPI_GetServersByName(OnAPICallFinished callback = INVALID_FUNC
  * @param hasTeleports          Whether to query for hasTeleports or not
  * @param offset                Offset of the dataset to query
  * @param limit                 Amount of items returned for the query
+ * @param mapTag                Map tags to query
  * @return                      Whether request was successfully sent
  */
 native bool GlobalAPI_GetPlayerRanks(
@@ -794,7 +887,8 @@ native bool GlobalAPI_GetPlayerRanks(
     int[] tickRates = DEFAULT_INT_ARRAY, int tickRatesLength = DEFAULT_INT,
     bool hasTeleports = DEFAULT_BOOL,
     int offset = DEFAULT_INT,
-    int limit = DEFAULT_INT
+    int limit = DEFAULT_INT,
+    const char[] mapTag = DEFAULT_STRING
 );
 
 /**
@@ -921,6 +1015,44 @@ native bool GlobalAPI_CreateReplayForRecordId(
     const char[] replayFile
 );
 
+/**
+ * Starts a GET HTTP Request to /api/{version}/overall
+ *
+ * @param callback        Callback when request has finished
+ * @param data            Optional data to pass
+ * @param mapIds          Array of map ids to query
+ * @param mapIdsLength    Length of the map ids array
+ * @param modeIds         Array of mode ids to query
+ * @param modeIdsLength   Length of the mode ids array
+ * @param stages          Array of stages to query
+ * @param stagesLength    Length of the stages array
+ * @param tickRates       Array of tickrates to query
+ * @param tickRatesLength Length of the tickrates array
+ * @param offset          Offset of the dataset to query
+ * @param limit           Amount of items returned for the query
+ * @return                Whether request was successfully sent
+ */
+native bool GlobalAPI_GetOverall(
+    OnAPICallFinished callback = INVALID_FUNCTION,
+    any data = DEFAULT_DATA,
+    int[] mapIds = DEFAULT_INT_ARRAY, int mapIdsLength = DEFAULT_INT,
+    int[] modeIds = DEFAULT_INT_ARRAY, int modeIdsLength = DEFAULT_INT,
+    int[] stages = DEFAULT_INT_ARRAY, int stagesLength = DEFAULT_INT,
+    int[] tickRates = DEFAULT_INT_ARRAY, int tickRatesLength = DEFAULT_INT,
+    int offset = DEFAULT_INT,
+    int limit = DEFAULT_INT
+);
+
+/**
+ * Starts a GET HTTP Request to /api/{version}/team/{role}
+ *
+ * @param callback      Callback when request has finished
+ * @param data          Optional data to pass
+ * @param role          Role to query
+ * @return              Whether request was successfully sent
+ */
+native bool GlobalAPI_GetTeam(OnAPICallFinished callback = INVALID_FUNCTION, any data = DEFAULT_DATA, const char[] role);
+
 // ======================= PLUGIN INFO ======================= //
 
 public SharedPlugin __pl_GlobalAPI =
@@ -973,6 +1105,8 @@ public void __pl_GlobalAPI_SetNTVOptional()
     MarkNativeAsOptional("GlobalAPI_GetPlayers");
     MarkNativeAsOptional("GlobalAPI_GetPlayerBySteamId");
     MarkNativeAsOptional("GlobalAPI_GetPlayerBySteamIdAndIp");
+    MarkNativeAsOptional("GlobalAPI_GetPlayerAlts");
+    MarkNativeAsOptional("GlobalAPI_GetBannedPlayers");
 
     // Records
     MarkNativeAsOptional("GlobalAPI_CreateRecord");
@@ -980,11 +1114,14 @@ public void __pl_GlobalAPI_SetNTVOptional()
     MarkNativeAsOptional("GlobalAPI_GetRecordsTop");
     MarkNativeAsOptional("GlobalAPI_GetRecordsTopRecent");
     MarkNativeAsOptional("GlobalAPI_GetRecordsTopWorldRecords");
+    MarkNativeAsOptional("GlobalAPI_GetRecordById");
+    MarkNativeAsOptional("GlobalAPI_GetRecordsRecordFilter");
 
     // Servers
     MarkNativeAsOptional("GlobalAPI_GetServers");
     MarkNativeAsOptional("GlobalAPI_GetServerById");
     MarkNativeAsOptional("GlobalAPI_GetServersByName");
+    MarkNativeAsOptional("GlobalAPI_GetServersOwned");
 
     // Ranks
     MarkNativeAsOptional("GlobalAPI_GetPlayerRanks");
@@ -998,5 +1135,11 @@ public void __pl_GlobalAPI_SetNTVOptional()
     MarkNativeAsOptional("GlobalAPI_GetReplayByRecordId");
     MarkNativeAsOptional("GlobalAPI_GetReplayByReplayId");
     MarkNativeAsOptional("GlobalAPI_CreateReplayForRecordId");
+
+    // Overall
+    MarkNativeAsOptional("GlobalAPI_GetOverall");
+
+    // Team
+    MarkNativeAsOptional("GlobalAPI_GetTeam");
 }
 #endif
