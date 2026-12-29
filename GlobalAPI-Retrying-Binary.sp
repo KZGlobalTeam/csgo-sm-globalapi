@@ -175,8 +175,9 @@ public void SaveRequestAsBinary(GlobalAPIRequestData hData)
         bodyFilePath[0] = '\0';
     }
 
-    char url[GlobalAPI_Max_BaseUrl_Length];
-    hData.GetString("url", url, sizeof(url));
+    int urlSize = hData.GetSize("url");
+    char[] url = new char[urlSize];
+    hData.GetString("url", url, urlSize);
 
     int paramsSize = json_encode_size(hData);
     char[] params = new char[paramsSize];
