@@ -76,7 +76,8 @@ static void SaveResponseBody(Handle request, GlobalAPIRequestData hData)
     // Downloads finishing in the same frame get the same time
     for (int i = 0; ; i++)
     {
-        BuildPath(Path_SM, path, sizeof(path), "data/GlobalAPI/%d_%f_%d.%s",
+        BuildPath(Path_SM, path, sizeof(path), "%s/%d_%f_%d.%s",
+                                                DATA_DIR,
                                                 GetTime(),
                                                 GetEngineTime(),
                                                 i,
