@@ -109,8 +109,15 @@ public Action Command_Info(int client, int args)
 
 public Action Command_ReloadAPIKey(int client, int args)
 {
-    gB_usingAPIKey = ReadAPIKey();
-    ReplyToCommand(client, gB_usingAPIKey ? "[GlobalAPI] API Key reloaded!" : "[GlobalAPI] No API Key found!");
+    if (ReadAPIKey())
+    {
+        gB_usingAPIKey = true;
+        ReplyToCommand(client, "[GlobalAPI] API Key reloaded!");
+    }
+    else
+    {
+        ReplyToCommand(client, gB_usingAPIKey ? "[GlobalAPI] No API Key found, keeping the old one!" : "[GlobalAPI] No API Key found!");
+    }
 
     return Plugin_Handled;
 }
