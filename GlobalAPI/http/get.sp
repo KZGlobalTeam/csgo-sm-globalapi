@@ -34,7 +34,17 @@ bool HTTPGet(GlobalAPIRequestData hData)
     }
 
     request.SetData(hData);
-    request.SetTimeout(15);
+
+    // Replays can take longer than any fixed limit
+    if (hData.AcceptType == GlobalAPIRequestAcceptType_OctetStream)
+    {
+        request.SetActivityTimeout(60);
+    }
+    else
+    {
+        request.SetTimeout(15);
+    }
+
     request.SetCallbacks();
     request.SetPoweredByHeader();
     request.SetEnvironmentHeaders(gC_MetamodVersion, gC_SourcemodVersion);

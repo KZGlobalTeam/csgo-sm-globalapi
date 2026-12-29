@@ -36,6 +36,9 @@ bool HTTPPost(GlobalAPIRequestData hData)
             CleanupRequestData(hData);
             return false;
         }
+
+        // Steam only counts received data, so this limits the whole upload
+        request.SetActivityTimeout(300);
     }
     else
     {
@@ -44,10 +47,10 @@ bool HTTPPost(GlobalAPIRequestData hData)
 
         hData.Encode(body, maxlength);
         request.SetBody(hData, body, strlen(body));
+        request.SetTimeout(15);
     }
 
     request.SetData(hData);
-    request.SetTimeout(15);
     request.SetCallbacks();
     request.SetPoweredByHeader();
     request.SetEnvironmentHeaders(gC_MetamodVersion, gC_SourcemodVersion);
