@@ -1,13 +1,14 @@
 // Keeps the current key when no other is found
 bool ReadAPIKey()
 {
-    char fileToRead[PLATFORM_MAX_PATH] = "cfg/sourcemod/globalapi-key.cfg";
-    if (!FileExists(fileToRead))
-    {
-        BuildPath(Path_SM, fileToRead, sizeof(fileToRead), "configs/globalapi-key.cfg");
-    }
+    char configsPath[PLATFORM_MAX_PATH];
+    BuildPath(Path_SM, configsPath, sizeof(configsPath), "configs/globalapi-key.cfg");
 
-    // If key still does not exist, bail.
+    return ReadAPIKeyFile("cfg/sourcemod/globalapi-key.cfg") || ReadAPIKeyFile(configsPath);
+}
+
+static bool ReadAPIKeyFile(const char[] fileToRead)
+{
     if (!FileExists(fileToRead))
     {
         return false;
