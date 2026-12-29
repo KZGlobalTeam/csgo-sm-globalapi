@@ -1,6 +1,8 @@
 // ====================== DEFINITIONS ======================== //
 
 #define DATA_DIR "data/GlobalAPI"
+#define API_KEY_FILE "cfg/sourcemod/globalapi-key.cfg"
+#define API_KEY_FALLBACK_FILE "configs/globalapi-key.cfg"
 
 // =========================================================== //
 
@@ -70,7 +72,7 @@ public APLRes AskPluginLoad2(Handle myself, bool late, char[] error, int err_max
 
     GlobalAPI_TryCreateDirectory(dataDir);
 
-    // TODO: Create empty apikey file?
+    CreateAPIKeyFile();
 
     return APLRes_Success;
 }

@@ -2,9 +2,9 @@
 bool ReadAPIKey()
 {
     char configsPath[PLATFORM_MAX_PATH];
-    BuildPath(Path_SM, configsPath, sizeof(configsPath), "configs/globalapi-key.cfg");
+    BuildPath(Path_SM, configsPath, sizeof(configsPath), API_KEY_FALLBACK_FILE);
 
-    return ReadAPIKeyFile("cfg/sourcemod/globalapi-key.cfg") || ReadAPIKeyFile(configsPath);
+    return ReadAPIKeyFile(API_KEY_FILE) || ReadAPIKeyFile(configsPath);
 }
 
 static bool ReadAPIKeyFile(const char[] fileToRead)
@@ -40,6 +40,26 @@ static bool ReadAPIKeyFile(const char[] fileToRead)
 
     gC_apiKey = apiKey;
     return true;
+}
+
+void CreateAPIKeyFile()
+{
+    char configsPath[PLATFORM_MAX_PATH];
+    BuildPath(Path_SM, configsPath, sizeof(configsPath), API_KEY_FALLBACK_FILE);
+
+    if (FileExists(API_KEY_FILE) || FileExists(configsPath))
+    {
+        return;
+    }
+
+    File file = OpenFile(API_KEY_FILE, "w");
+    if (file == null)
+    {
+        LogError("Cannot create file %s", API_KEY_FILE);
+        return;
+    }
+
+    delete file;
 }
 
 void Initialize()
