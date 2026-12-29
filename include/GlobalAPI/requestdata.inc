@@ -312,7 +312,10 @@ methodmap GlobalAPIRequestData < JSON_Object
      */
     public void GetBodyFile(char[] buffer, int maxlength)
     {
-        this.GetString("bodyFile", buffer, maxlength);
+        if (!this.GetString("bodyFile", buffer, maxlength))
+        {
+            buffer[0] = '\0';
+        }
     }
 
     /**
