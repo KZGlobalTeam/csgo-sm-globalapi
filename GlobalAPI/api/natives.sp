@@ -264,7 +264,6 @@ public int Native_CreateBan(Handle plugin, int numParams)
     hData.AddString("notes", notes);
     hData.AddString("ip", ip);
 
-    hData.BodyLength = 2048;
     hData.KeyRequired = true;
     hData.RequestType = GlobalAPIRequestType_POST;
 
@@ -377,7 +376,6 @@ public int Native_CreateJumpstat(Handle plugin, int numParams)
     hData.AddBool("is_crouch_boost", isCrouchBoost);
     hData.AddNum("strafe_count", strafeCount);
 
-    hData.BodyLength = 100352;
     hData.KeyRequired = true;
     hData.RequestType = GlobalAPIRequestType_POST;
 
@@ -747,7 +745,6 @@ public int Native_CreateRecord(Handle plugin, int numParams)
     hData.AddNum("teleports", teleports);
     hData.AddFloat("time", time);
 
-    hData.BodyLength = 1024;
     hData.KeyRequired = true;
     hData.RequestType = GlobalAPIRequestType_POST;
 
@@ -1253,7 +1250,6 @@ public int Native_CreateReplayForRecordId(Handle plugin, int numParams)
     hData.AddBodyFile(replayPath);
 
     hData.KeyRequired = true;
-    hData.BodyLength = FileSize(replayPath);
     hData.RequestType = GlobalAPIRequestType_POST;
     hData.ContentType = GlobalAPIRequestContentType_OctetStream;
 
