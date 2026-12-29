@@ -18,7 +18,7 @@ jobs:
       - name: Install SourceMod
         run: |
           mkdir smdir
-          wget -q -O - "http://sourcemod.net/latest.php?os=linux&version=1.12" | tar xzf - -C ./smdir
+          wget -q -O - "https://sourcemod.net/latest.php?os=linux&version=1.12" | tar xzf - -C ./smdir
 
       - name: Compile
         run: |
