@@ -110,6 +110,11 @@ public int Native_SendRequest(Handle plugin, int numParams)
     if (plugin != GetMyHandle())
     {
         hData = view_as<GlobalAPIRequestData>(hData.DeepCopy());
+
+        if (hData.Callback != null)
+        {
+            hData.Callback = CloneHandle(hData.Callback);
+        }
     }
 
     if (hData.KeyRequired && !gB_usingAPIKey && !gCV_Debug.BoolValue)
