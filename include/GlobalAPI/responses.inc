@@ -491,6 +491,42 @@ methodmap APIRecord < JSON_Object
     {
         this.GetString("map_name", buffer, maxlength);
     }
+
+    property int Points
+    {
+        public get() { return this.GetInt("points"); }
+    }
+
+    property int PointsOverall
+    {
+        public get() { return this.GetInt("points_overall"); }
+    }
+
+    // Place, Top100 and Top100Overall are only sent by records/top/recent
+    property int Place
+    {
+        public get() { return this.GetInt("place"); }
+    }
+
+    property int Top100
+    {
+        public get() { return this.GetInt("top_100"); }
+    }
+
+    property int Top100Overall
+    {
+        public get() { return this.GetInt("top_100_overall"); }
+    }
+
+    property int RecordFilterId
+    {
+        public get() { return this.GetInt("record_filter_id"); }
+    }
+
+    property int ReplayId
+    {
+        public get() { return this.GetInt("replay_id"); }
+    }
 }
 
 // =========================================================== //
@@ -500,6 +536,11 @@ methodmap APIServer < JSON_Object
     public APIServer(JSON_Object hServer)
     {
         return view_as<APIServer>(hServer);
+    }
+
+    property int Id
+    {
+        public get() { return this.GetInt("id"); }
     }
 
     property int Port
