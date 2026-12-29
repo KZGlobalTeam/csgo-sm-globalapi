@@ -23,7 +23,12 @@ bool HTTPPost(GlobalAPIRequestData hData)
         char file[PLATFORM_MAX_PATH];
         hData.GetString("bodyFile", file, sizeof(file));
 
-        if (!FileExists(file) || !request.SetBodyFromFile(hData, file))
+        // SteamWorks throws when it cannot open the file
+        File bodyFile = FileExists(file) ? OpenFile(file, "rb") : null;
+        bool readable = bodyFile != null;
+        delete bodyFile;
+
+        if (!readable || !request.SetBodyFromFile(hData, file))
         {
             LogError("[GlobalAPI] Could not set request body from file %s", file);
 
