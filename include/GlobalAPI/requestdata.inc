@@ -352,6 +352,7 @@ methodmap GlobalAPIRequestData < JSON_Object
         else
         {
             this.SetInt(key, value);
+            this.SetHidden(key, false);
         }
     }
 
@@ -373,6 +374,7 @@ methodmap GlobalAPIRequestData < JSON_Object
         else
         {
             this.SetFloat(key, value);
+            this.SetHidden(key, false);
         }
     }
 
@@ -394,6 +396,7 @@ methodmap GlobalAPIRequestData < JSON_Object
         else
         {
             this.SetString(key, value);
+            this.SetHidden(key, false);
         }
     }
 
@@ -408,13 +411,14 @@ methodmap GlobalAPIRequestData < JSON_Object
      */
     public void AddBool(const char[] key, bool value)
     {
-        if (value != true && value != false)
+        if (view_as<int>(value) == -1)
         {
             this.SetDefault(key);
         }
         else
         {
             this.SetBool(key, value);
+            this.SetHidden(key, false);
         }
     }
 
@@ -443,6 +447,7 @@ methodmap GlobalAPIRequestData < JSON_Object
             }
 
             this.SetObject(key, hArray);
+            this.SetHidden(key, false);
         }
     }
 
@@ -470,6 +475,7 @@ methodmap GlobalAPIRequestData < JSON_Object
             }
 
             this.SetObject(key, hArray);
+            this.SetHidden(key, false);
         }
     }
 
