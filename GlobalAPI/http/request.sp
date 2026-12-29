@@ -1,12 +1,3 @@
-// ================== DOUBLE INCLUDE ========================= //
-
-#if defined _GlobalAPI_Request_included_
-#endinput
-#endif
-#define _GlobalAPI_Request_included_
-
-// =========================================================== //
-
 static char gC_acceptTypePhrases[][] =
 {
     "application/json",
@@ -194,9 +185,32 @@ methodmap GlobalAPIRequest < Handle
             return false;
         }
 
-        Call_Private_OnHTTPStart(this, hData);
+        Global_HTTP_Started(this, hData);
         return true;
     }
 }
 
 // =========================================================== //
+
+bool PrepareAndSend(GlobalAPIRequest request, GlobalAPIRequestData hData, const char[] requestUrl)
+{
+    request.SetData(hData);
+    request.SetCallbacks();
+    request.SetPoweredByHeader();
+    request.SetEnvironmentHeaders(gC_MetamodVersion, gC_SourcemodVersion);
+    request.SetAcceptHeaders(hData);
+    request.SetContentTypeHeader(hData);
+    request.SetRequestOriginHeader(hData);
+    request.SetAuthenticationHeader(gC_apiKey);
+
+    if (!request.Send(hData))
+    {
+        LogError("[GlobalAPI] Could not send request to \"%s\"", requestUrl);
+
+        delete request;
+        CleanupRequestData(hData);
+        return false;
+    }
+
+    return true;
+}
