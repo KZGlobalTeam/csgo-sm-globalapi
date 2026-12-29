@@ -27,10 +27,17 @@ public Plugin myinfo =
     url = GlobalAPI_Plugin_Url
 };
 
+// ====================== VARIABLES ========================== //
+
+// Data files stay on disk until their resend finishes
+StringMap gH_ResendingFiles = null;
+
 // =========================================================== //
 
 public void OnPluginStart()
 {
+    gH_ResendingFiles = new StringMap();
+
     char rootDirPath[PLATFORM_MAX_PATH];
     BuildPath(Path_SM, rootDirPath, sizeof(rootDirPath), "%s", DATA_PATH);
 
@@ -54,26 +61,50 @@ public void OnPluginStart()
 
 // ======================= MAIN CODE ========================= //
 
+public void OnLibraryAdded(const char[] name)
+{
+    // Requests in flight end without a forward when GlobalAPI is reloaded
+    if (StrEqual(name, "GlobalAPI"))
+    {
+        gH_ResendingFiles.Clear();
+    }
+}
+
 public void GlobalAPI_OnRequestFailed(Handle request, GlobalAPIRequestData hData)
 {
-    if (IsRetryableRequest(hData))
+    // A retried request still has its file
+    if (!hData.IsRetried && IsRetryableRequest(hData))
     {
         SaveRequestAsBinary(hData);
     }
 }
 
-// A retried request's body copy is kept only for its next retry
 public void GlobalAPI_OnRequestFinished(Handle request, GlobalAPIRequestData hData)
 {
-    if (hData.IsRetried && !(hData.Failure && IsRetryableRequest(hData)))
-    {
-        char bodyFilePath[PLATFORM_MAX_PATH];
-        hData.GetBodyFile(bodyFilePath, sizeof(bodyFilePath));
+    char dataFile[PLATFORM_MAX_PATH];
 
-        if (bodyFilePath[0] != '\0')
-        {
-            DeleteFile(bodyFilePath);
-        }
+    if (!hData.IsRetried || !hData.GetString("retryFile", dataFile, sizeof(dataFile)))
+    {
+        return;
+    }
+
+    gH_ResendingFiles.Remove(dataFile);
+
+    if (hData.Failure && IsRetryableRequest(hData))
+    {
+        char newPath[PLATFORM_MAX_PATH];
+        MoveToQueueEnd(dataFile, newPath);
+        return;
+    }
+
+    DeleteFile(dataFile);
+
+    char bodyFilePath[PLATFORM_MAX_PATH];
+    hData.GetBodyFile(bodyFilePath, sizeof(bodyFilePath));
+
+    if (bodyFilePath[0] != '\0')
+    {
+        DeleteFile(bodyFilePath);
     }
 }
 
@@ -99,12 +130,7 @@ public void SaveRequestAsBinary(GlobalAPIRequestData hData)
     }
 
     // Assume binary files have been set as files
-    if (hData.ContentType == GlobalAPIRequestContentType_OctetStream && hData.IsRetried)
-    {
-        // Already our copy, GlobalAPI_OnRequestFinished kept it
-        hData.GetBodyFile(bodyFilePath, sizeof(bodyFilePath));
-    }
-    else if (hData.ContentType == GlobalAPIRequestContentType_OctetStream)
+    if (hData.ContentType == GlobalAPIRequestContentType_OctetStream)
     {
         char srcFilePath[PLATFORM_MAX_PATH];
         hData.GetBodyFile(srcFilePath, sizeof(srcFilePath));
@@ -194,7 +220,11 @@ public Action CheckForRequests(Handle timer)
         if (fileType == FileType_File)
         {
             Format(dataFile, sizeof(dataFile), "%s/%s", path, dataFile);
-            foundFiles.PushString(dataFile);
+
+            if (!gH_ResendingFiles.ContainsKey(dataFile))
+            {
+                foundFiles.PushString(dataFile);
+            }
         }
     }
 
@@ -245,21 +275,21 @@ public Action CheckForRequests(Handle timer)
         return Plugin_Continue;
     }
 
+    requestData.SetString("retryFile", dataFile);
+    requestData.SetHidden("retryFile", true);
+
     // GlobalAPI sends a copy
     bool sent = GlobalAPI_SendRequest(requestData);
     json_cleanup_and_delete(requestData);
 
     if (sent)
     {
-        DeleteFile(dataFile);
+        gH_ResendingFiles.SetValue(dataFile, true);
     }
     else
     {
-        // A new name puts it behind the other queued requests
         char newPath[PLATFORM_MAX_PATH];
-        char newBodyFilePath[PLATFORM_MAX_PATH];
-        GetNewFilePaths(newPath, newBodyFilePath);
-        RenameFile(newPath, dataFile);
+        MoveToQueueEnd(dataFile, newPath);
 
         LogError("Could not resend %s, queued again as %s", dataFile, newPath);
     }
@@ -379,7 +409,7 @@ public GlobalAPIRequestData Deserialize(char filePath[PLATFORM_MAX_PATH], bool &
 
 // =====[ PRIVATE ]=====
 
-// Copies are left behind when their data file was corrupt or the server stopped mid retry
+// Copies are left behind when their data file was corrupt
 static void DeleteOrphanedBodyFiles(const char[] rootDirPath, const char[] filesDirPath)
 {
     StringMap usedFiles = new StringMap();
@@ -429,6 +459,14 @@ static void DeleteOrphanedBodyFiles(const char[] rootDirPath, const char[] files
     delete bodyFiles;
 
     delete usedFiles;
+}
+
+// The queue is sorted by name
+static void MoveToQueueEnd(const char[] dataFile, char newPath[PLATFORM_MAX_PATH])
+{
+    char newBodyFilePath[PLATFORM_MAX_PATH];
+    GetNewFilePaths(newPath, newBodyFilePath);
+    RenameFile(newPath, dataFile);
 }
 
 // Same-frame failures get the same time, and body copies can outlive data files
