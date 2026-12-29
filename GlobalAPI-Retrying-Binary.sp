@@ -119,7 +119,7 @@ bool IsRetryableRequest(GlobalAPIRequestData hData)
 
     return hData.RequestType == GlobalAPIRequestType_POST
         // 401 and 403 are about the API key, not the request
-        && (status == 0 || status == 401 || status == 403 || status == 429 || status >= 500);
+        && (status == 0 || status == 401 || status == 403 || status == 408 || status == 429 || status >= 500);
 }
 
 public void SaveRequestAsBinary(GlobalAPIRequestData hData)
