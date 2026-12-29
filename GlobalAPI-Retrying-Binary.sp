@@ -97,6 +97,11 @@ public void GlobalAPI_OnRequestFinished(Handle request, GlobalAPIRequestData hDa
         return;
     }
 
+    if (hData.Failure)
+    {
+        LogError("Dropping retrying file %s, the API answered it with %d", dataFile, hData.Status);
+    }
+
     DeleteFile(dataFile);
 
     char bodyFilePath[PLATFORM_MAX_PATH];
@@ -113,7 +118,8 @@ bool IsRetryableRequest(GlobalAPIRequestData hData)
     int status = hData.Status;
 
     return hData.RequestType == GlobalAPIRequestType_POST
-        && (status == 0 || status == 429 || status >= 500);
+        // 401 and 403 are about the API key, not the request
+        && (status == 0 || status == 401 || status == 403 || status == 429 || status >= 500);
 }
 
 public void SaveRequestAsBinary(GlobalAPIRequestData hData)
