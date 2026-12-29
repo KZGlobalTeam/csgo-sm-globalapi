@@ -125,7 +125,7 @@ void DoLog(LogType type, GlobalAPIRequestData hData)
     }
 
     file.WriteLine("%s HTTP %s %s", logPrefix, method, gC_LogTypes[type]);
-    file.WriteLine("%s  - Callee: %s (V.%s)", logPrefix, pluginName, pluginVersion);
+    file.WriteLine("%s  - Caller: %s (V.%s)", logPrefix, pluginName, pluginVersion);
     file.WriteLine("%s  - URL: %s", logPrefix, url);
 
     if (type == LogType_Finished)
