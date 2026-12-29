@@ -399,7 +399,6 @@ public GlobalAPIRequestData Deserialize(char filePath[PLATFORM_MAX_PATH], bool &
     hData.Callback = INVALID_HANDLE;
 
     hData.IsRetried = true;
-    hData.BodyLength = bodyLength;
     hData.KeyRequired = keyRequired;
     hData.RequestType = requestType;
 

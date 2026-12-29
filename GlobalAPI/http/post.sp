@@ -32,6 +32,8 @@ bool HTTPPost(GlobalAPIRequestData hData)
 
         // Steam only counts received data, so this limits the whole upload
         request.SetActivityTimeout(300);
+
+        hData.BodyLength = FileSize(file);
     }
     else
     {
@@ -41,6 +43,8 @@ bool HTTPPost(GlobalAPIRequestData hData)
         hData.Encode(body, maxlength);
         request.SetBody(hData, body, strlen(body));
         request.SetTimeout(15);
+
+        hData.BodyLength = strlen(body);
     }
 
     return PrepareAndSend(request, hData, requestUrl);
