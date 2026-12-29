@@ -31,8 +31,13 @@ public void Global_HTTP_Completed(Handle request, bool failure, bool requestSucc
         }
         else if (hData.AcceptType == GlobalAPIRequestAcceptType_OctetStream)
         {
-            // Replays can be larger than the plugin heap
-            SaveResponseBody(request, hData);
+            // Only the callback learns the path, so without one the file would stay forever
+            if (hData.Callback != null && GetForwardFunctionCount(hData.Callback) > 0)
+            {
+                // Replays can be larger than the plugin heap
+                SaveResponseBody(request, hData);
+            }
+
             CallForward_NoResponse(hData);
         }
         else if (!SteamWorks_GetHTTPResponseBodyCallback(request, Global_HTTP_Data, hData))
