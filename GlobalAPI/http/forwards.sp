@@ -67,9 +67,7 @@ public void Global_HTTP_Data(const char[] response, GlobalAPIRequestData hData)
 
     // Cleanup
     json_cleanup_and_delete(hJson);
-    json_cleanup_and_delete(hData);
-
-    delete hFwd;
+    CleanupRequestData(hData);
 }
 
 // =====[ PRIVATE ]=====
