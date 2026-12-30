@@ -294,7 +294,7 @@ methodmap GlobalAPIRequestData < JSON_Object
     {
         public get()
         {
-            return this.GetInt("data");
+            return this.GetInt("data", 0);
         }
         public set(any data)
         {
