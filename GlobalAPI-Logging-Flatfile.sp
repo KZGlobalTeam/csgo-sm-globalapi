@@ -114,9 +114,6 @@ void DoLog(LogType type, GlobalAPIRequestData hData)
     char pluginVersion[GlobalAPI_Max_PluginVersion_Length];
     hData.GetString("pluginVersion", pluginVersion, sizeof(pluginVersion));
 
-    char method[5] = "N/A";
-    FormatEx(method, sizeof(method), gC_HTTPMethods[hData.RequestType]);
-
     File file = OpenFile(logPath, "a+");
     if (file == null)
     {
@@ -124,7 +121,7 @@ void DoLog(LogType type, GlobalAPIRequestData hData)
         return;
     }
 
-    file.WriteLine("%s HTTP %s %s", logPrefix, method, gC_LogTypes[type]);
+    file.WriteLine("%s HTTP %s %s", logPrefix, gC_HTTPMethods[hData.RequestType], gC_LogTypes[type]);
     file.WriteLine("%s  - Caller: %s (V.%s)", logPrefix, pluginName, pluginVersion);
     WriteLongLine(file, logPrefix, "URL", url);
 
@@ -161,10 +158,7 @@ void DoLog(LogType type, GlobalAPIRequestData hData)
         char[] body = new char[bodySize];
         hData.Encode(body, bodySize);
 
-        if (strlen(body) > 0)
-        {
-            WriteLongLine(file, logPrefix, "Request body", body);
-        }
+        WriteLongLine(file, logPrefix, "Request body", body);
     }
 
     delete file;

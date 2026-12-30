@@ -122,7 +122,7 @@ bool IsRetryableRequest(GlobalAPIRequestData hData)
         && (status == 0 || status == 401 || status == 403 || status == 408 || status == 429 || status >= 500);
 }
 
-public void SaveRequestAsBinary(GlobalAPIRequestData hData)
+void SaveRequestAsBinary(GlobalAPIRequestData hData)
 {
     char path[PLATFORM_MAX_PATH];
     char bodyFilePath[PLATFORM_MAX_PATH];
@@ -305,7 +305,7 @@ public Action CheckForRequests(Handle timer)
 }
 
 // isCorrupt is set for files that cannot be read as requests, unknown format versions are skipped
-public GlobalAPIRequestData Deserialize(char filePath[PLATFORM_MAX_PATH], bool &isCorrupt)
+GlobalAPIRequestData Deserialize(char filePath[PLATFORM_MAX_PATH], bool &isCorrupt)
 {
     isCorrupt = false;
 
