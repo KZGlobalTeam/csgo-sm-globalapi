@@ -186,7 +186,7 @@ public int Native_GetBans(Handle plugin, int numParams)
     any data = GetNativeCell(2);
 
     GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
-    AddNativeString(hData, "ban_types", 3);
+    AddNativeString(hData, "ban_types", 3, GlobalAPI_Max_QueryParams_Length);
     AddNativeString(hData, "ban_types_list", 4, GlobalAPI_Max_QueryParams_Length);
     hData.AddBool("is_expired", GetNativeCell(5));
     AddNativeString(hData, "ip", 6);
