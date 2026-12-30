@@ -21,7 +21,7 @@ methodmap APIAuth < JSON_Object
 
     public bool GetType(char[] buffer, int maxlength)
     {
-        return this.GetString("Type", buffer, maxlength);
+        return GetStringOrEmpty(this, "Type", buffer, maxlength);
     }
 
     property bool IsValid
@@ -62,47 +62,47 @@ methodmap APIBan < JSON_Object
 
     public void GetUpdatedById(char[] buffer, int maxlength)
     {
-        this.GetString("updated_by_id", buffer, maxlength);
+        GetStringOrEmpty(this, "updated_by_id", buffer, maxlength);
     }
 
     public void GetStats(char[] buffer, int maxlength)
     {
-        this.GetString("stats", buffer, maxlength);
+        GetStringOrEmpty(this, "stats", buffer, maxlength);
     }
 
     public void GetBanType(char[] buffer, int maxlength)
     {
-        this.GetString("ban_type", buffer, maxlength);
+        GetStringOrEmpty(this, "ban_type", buffer, maxlength);
     }
 
     public void GetExpiresOn(char[] buffer, int maxlength)
     {
-        this.GetString("expires_on", buffer, maxlength);
+        GetStringOrEmpty(this, "expires_on", buffer, maxlength);
     }
 
     public void GetSteamId64(char[] buffer, int maxlength)
     {
-        this.GetString("steamid64", buffer, maxlength);
+        GetStringOrEmpty(this, "steamid64", buffer, maxlength);
     }
 
     public void GetPlayerName(char[] buffer, int maxlength)
     {
-        this.GetString("player_name", buffer, maxlength);
+        GetStringOrEmpty(this, "player_name", buffer, maxlength);
     }
 
     public void GetNotes(char[] buffer, int maxlength)
     {
-        this.GetString("notes", buffer, maxlength);
+        GetStringOrEmpty(this, "notes", buffer, maxlength);
     }
 
     public void GetSteamId(char[] buffer, int maxlength)
     {
-        this.GetString("steam_id", buffer, maxlength);
+        GetStringOrEmpty(this, "steam_id", buffer, maxlength);
     }
 
     public void GetUpdatedOn(char[] buffer, int maxlength)
     {
-        this.GetString("updated_on", buffer, maxlength);
+        GetStringOrEmpty(this, "updated_on", buffer, maxlength);
     }
 
     property int ServerId
@@ -112,7 +112,7 @@ methodmap APIBan < JSON_Object
 
     public void GetCreatedOn(char[] buffer, int maxlength)
     {
-        this.GetString("created_on", buffer, maxlength);
+        GetStringOrEmpty(this, "created_on", buffer, maxlength);
     }
 }
 
@@ -137,17 +137,17 @@ methodmap APIJumpstat < JSON_Object
 
     public void GetSteamId64(char[] buffer, int maxlength)
     {
-        this.GetString("steamid64", buffer, maxlength);
+        GetStringOrEmpty(this, "steamid64", buffer, maxlength);
     }
 
     public void GetName(char[] buffer, int maxlength)
     {
-        this.GetString("player_name", buffer, maxlength);
+        GetStringOrEmpty(this, "player_name", buffer, maxlength);
     }
 
     public void GetSteamId(char[] buffer, int maxlength)
     {
-        this.GetString("steam_id", buffer, maxlength);
+        GetStringOrEmpty(this, "steam_id", buffer, maxlength);
     }
 
     property int JumpType
@@ -197,12 +197,12 @@ methodmap APIJumpstat < JSON_Object
 
     public void GetCreatedOn(char[] buffer, int maxlength)
     {
-        this.GetString("created_on", buffer, maxlength);
+        GetStringOrEmpty(this, "created_on", buffer, maxlength);
     }
 
     public void GetUpdatedOn(char[] buffer, int maxlength)
     {
-        this.GetString("updated_on", buffer, maxlength);
+        GetStringOrEmpty(this, "updated_on", buffer, maxlength);
     }
 }
 
@@ -222,7 +222,7 @@ methodmap APIMap < JSON_Object
 
     public void GetName(char[] buffer, int maxlength)
     {
-        this.GetString("name", buffer, maxlength);
+        GetStringOrEmpty(this, "name", buffer, maxlength);
     }
 
     property int Filesize
@@ -242,17 +242,17 @@ methodmap APIMap < JSON_Object
 
     public void GetCreatedOn(char[] buffer, int maxlength)
     {
-        this.GetString("created_on", buffer, maxlength);
+        GetStringOrEmpty(this, "created_on", buffer, maxlength);
     }
 
     public void GetUpdatedOn(char[] buffer, int maxlength)
     {
-        this.GetString("updated_on", buffer, maxlength);
+        GetStringOrEmpty(this, "updated_on", buffer, maxlength);
     }
 
     public void GetApprovedBySteamId64(char[] buffer, int maxlength)
     {
-        this.GetString("approved_by_steamid64", buffer, maxlength);
+        GetStringOrEmpty(this, "approved_by_steamid64", buffer, maxlength);
     }
 }
 
@@ -272,12 +272,12 @@ methodmap APIMode < JSON_Object
 
     public void GetName(char[] buffer, int maxlength)
     {
-        this.GetString("name", buffer, maxlength);
+        GetStringOrEmpty(this, "name", buffer, maxlength);
     }
 
     public void GetDescription(char[] buffer, int maxlength)
     {
-        this.GetString("description", buffer, maxlength);
+        GetStringOrEmpty(this, "description", buffer, maxlength);
     }
 
     property int LatestVersion
@@ -287,39 +287,39 @@ methodmap APIMode < JSON_Object
 
     public void GetLatestVersionDesc(char[] buffer, int maxlength)
     {
-        this.GetString("latest_version_description", buffer, maxlength);
+        GetStringOrEmpty(this, "latest_version_description", buffer, maxlength);
     }
 
     public void GetWebsite(char[] buffer, int maxlength)
     {
-        this.GetString("website", buffer, maxlength);
+        GetStringOrEmpty(this, "website", buffer, maxlength);
     }
 
     public void GetRepository(char[] buffer, int maxlength)
     {
-        this.GetString("repo", buffer, maxlength);
+        GetStringOrEmpty(this, "repo", buffer, maxlength);
     }
 
     public void GetContactSteamId64(char[] buffer, int maxlength)
     {
-        this.GetString("contact_steamid64", buffer, maxlength);
+        GetStringOrEmpty(this, "contact_steamid64", buffer, maxlength);
     }
 
     // TODO: Add supported_tickrates
 
     public void GetCreatedOn(char[] buffer, int maxlength)
     {
-        this.GetString("created_on", buffer, maxlength);
+        GetStringOrEmpty(this, "created_on", buffer, maxlength);
     }
 
     public void GetUpdatedOn(char[] buffer, int maxlength)
     {
-        this.GetString("updated_on", buffer, maxlength);
+        GetStringOrEmpty(this, "updated_on", buffer, maxlength);
     }
 
     public void GetUpdatedById(char[] buffer, int maxlength)
     {
-        this.GetString("updated_by_id", buffer, maxlength);
+        GetStringOrEmpty(this, "updated_by_id", buffer, maxlength);
     }
 }
 
@@ -354,17 +354,17 @@ methodmap APIPlayerRank < JSON_Object
 
     public void GetSteamId64(char[] buffer, int maxlength)
     {
-        this.GetString("steamid64", buffer, maxlength);
+        GetStringOrEmpty(this, "steamid64", buffer, maxlength);
     }
 
     public void GetSteamId(char[] buffer, int maxlength)
     {
-        this.GetString("steamid", buffer, maxlength);
+        GetStringOrEmpty(this, "steamid", buffer, maxlength);
     }
 
     public void GetPlayerName(char[] buffer, int maxlength)
     {
-        this.GetString("player_name", buffer, maxlength);
+        GetStringOrEmpty(this, "player_name", buffer, maxlength);
     }
 }
 
@@ -379,12 +379,12 @@ methodmap APIPlayer < JSON_Object
 
     public void GetSteamId64(char[] buffer, int maxlength)
     {
-        this.GetString("steamid64", buffer, maxlength);
+        GetStringOrEmpty(this, "steamid64", buffer, maxlength);
     }
 
     public void GetSteamId(char[] buffer, int maxlength)
     {
-        this.GetString("steam_id", buffer, maxlength);
+        GetStringOrEmpty(this, "steam_id", buffer, maxlength);
     }
 
     property bool IsBanned
@@ -399,7 +399,7 @@ methodmap APIPlayer < JSON_Object
 
     public void GetName(char[] buffer, int maxlength)
     {
-        this.GetString("name", buffer, maxlength);
+        GetStringOrEmpty(this, "name", buffer, maxlength);
     }
 }
 
@@ -419,17 +419,17 @@ methodmap APIRecord < JSON_Object
 
     public void GetSteamId64(char[] buffer, int maxlength)
     {
-        this.GetString("steamid64", buffer, maxlength);
+        GetStringOrEmpty(this, "steamid64", buffer, maxlength);
     }
 
     public void GetPlayerName(char[] buffer, int maxlength)
     {
-        this.GetString("player_name", buffer, maxlength);
+        GetStringOrEmpty(this, "player_name", buffer, maxlength);
     }
 
     public void GetSteamId(char[] buffer, int maxlength)
     {
-        this.GetString("steam_id", buffer, maxlength);
+        GetStringOrEmpty(this, "steam_id", buffer, maxlength);
     }
 
     property int ServerId
@@ -449,7 +449,7 @@ methodmap APIRecord < JSON_Object
 
     public void GetMode(char[] buffer, int maxlength)
     {
-        this.GetString("mode", buffer, maxlength);
+        GetStringOrEmpty(this, "mode", buffer, maxlength);
     }
 
     property int TickRate
@@ -469,12 +469,12 @@ methodmap APIRecord < JSON_Object
 
     public void GetCreatedOn(char[] buffer, int maxlength)
     {
-        this.GetString("created_on", buffer, maxlength);
+        GetStringOrEmpty(this, "created_on", buffer, maxlength);
     }
 
     public void GetUpdatedOn(char[] buffer, int maxlength)
     {
-        this.GetString("updated_on", buffer, maxlength);
+        GetStringOrEmpty(this, "updated_on", buffer, maxlength);
     }
 
     property int UpdatedBy
@@ -484,12 +484,12 @@ methodmap APIRecord < JSON_Object
 
     public void GetServerName(char[] buffer, int maxlength)
     {
-        this.GetString("server_name", buffer, maxlength);
+        GetStringOrEmpty(this, "server_name", buffer, maxlength);
     }
 
     public void GetMapName(char[] buffer, int maxlength)
     {
-        this.GetString("map_name", buffer, maxlength);
+        GetStringOrEmpty(this, "map_name", buffer, maxlength);
     }
 
     property int Points
@@ -550,17 +550,17 @@ methodmap APIServer < JSON_Object
 
     public void GetIPAddress(char[] buffer, int maxlength)
     {
-        this.GetString("ip", buffer, maxlength);
+        GetStringOrEmpty(this, "ip", buffer, maxlength);
     }
 
     public void GetName(char[] buffer, int maxlength)
     {
-        this.GetString("name", buffer, maxlength);
+        GetStringOrEmpty(this, "name", buffer, maxlength);
     }
 
     public void GetOwnerSteamId64(char[] buffer, int maxlength)
     {
-        this.GetString("owner_steamid64", buffer, maxlength);
+        GetStringOrEmpty(this, "owner_steamid64", buffer, maxlength);
     }
 }
 
@@ -605,18 +605,30 @@ methodmap APIRecordFilter < JSON_Object
 
     public void GetCreatedOn(char[] buffer, int maxlength)
     {
-        this.GetString("created_on", buffer, maxlength);
+        GetStringOrEmpty(this, "created_on", buffer, maxlength);
     }
 
     public void GetUpdatedOn(char[] buffer, int maxlength)
     {
-        this.GetString("updated_on", buffer, maxlength);
+        GetStringOrEmpty(this, "updated_on", buffer, maxlength);
     }
 
     public void GetUpdatedById(char[] buffer, int maxlength)
     {
-        this.GetString("updated_by_id", buffer, maxlength);
+        GetStringOrEmpty(this, "updated_by_id", buffer, maxlength);
     }
 }
 
 // =========================================================== //
+
+// GetString leaves the buffer as it was for a null value
+static bool GetStringOrEmpty(JSON_Object hObject, const char[] key, char[] buffer, int maxlength)
+{
+    if (!hObject.GetString(key, buffer, maxlength))
+    {
+        buffer[0] = '\0';
+        return false;
+    }
+
+    return true;
+}
