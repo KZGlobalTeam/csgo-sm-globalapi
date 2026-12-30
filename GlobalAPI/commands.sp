@@ -24,7 +24,7 @@ public Action Command_Info(int client, int args)
     PrintInfoHeaderToConsole(client);
 
     char argument[32];
-    ArrayList usedArguments = new ArrayList();
+    bool mapInfoShown = false;
 
     char errorString[64];
     ArrayList errorMessages = new ArrayList(ByteCountToCells(sizeof(errorString)));
@@ -63,10 +63,10 @@ public Action Command_Info(int client, int args)
         // --show-map-info
         else if (StrEqual(argument, validArgs[Argument_ShowMapInfo]))
         {
-            if (usedArguments.FindValue(Argument_ShowMapInfo) == -1)
+            if (!mapInfoShown)
             {
                 PrintMapInfoToConsole(client);
-                usedArguments.Push(Argument_ShowMapInfo);
+                mapInfoShown = true;
             }
             else
             {
@@ -102,7 +102,6 @@ public Action Command_Info(int client, int args)
     }
 
     delete errorMessages;
-    delete usedArguments;
 
     return Plugin_Handled;
 }

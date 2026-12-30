@@ -484,9 +484,7 @@ methodmap GlobalAPIRequestData < JSON_Object
 
         for (int i = 0; i < jsonSize; i++)
         {
-            int keySize = this.GetKeySize(i);
-            if (keySize > sizeof(key)) keySize = sizeof(key);
-            this.GetKey(i, key, keySize);
+            this.GetKey(i, key, sizeof(key));
 
             if (this.GetHidden(key))
             {
