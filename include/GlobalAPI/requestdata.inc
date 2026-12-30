@@ -473,6 +473,8 @@ methodmap GlobalAPIRequestData < JSON_Object
      */
     public void ToString(char[] queryString, int maxlength)
     {
+        queryString[0] = '\0';
+
         int jsonSize = this.Length;
 
         char key[64];
