@@ -148,7 +148,14 @@ void DoLog(LogType type, GlobalAPIRequestData hData)
             WriteLongLine(file, logPrefix, "Query params", params);
         }
     }
-    else if (hData.RequestType == GlobalAPIRequestType_POST)
+    else if (hData.ContentType == GlobalAPIRequestContentType_OctetStream)
+    {
+        char bodyFile[PLATFORM_MAX_PATH];
+        hData.GetBodyFile(bodyFile, sizeof(bodyFile));
+
+        WriteLongLine(file, logPrefix, "Request body file", bodyFile);
+    }
+    else
     {
         int bodySize = json_encode_size(hData);
         char[] body = new char[bodySize];
