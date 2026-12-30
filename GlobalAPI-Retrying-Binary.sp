@@ -421,6 +421,7 @@ static void DeleteOrphanedBodyFiles(const char[] rootDirPath, const char[] files
     StringMap usedFiles = new StringMap();
 
     char path[PLATFORM_MAX_PATH];
+    char name[PLATFORM_MAX_PATH];
     char bodyFilePath[PLATFORM_MAX_PATH];
     FileType fileType = FileType_Unknown;
     bool allRead = true;
@@ -452,9 +453,10 @@ static void DeleteOrphanedBodyFiles(const char[] rootDirPath, const char[] files
     delete dataFiles;
 
     DirectoryListing bodyFiles = allRead ? OpenDirectory(filesDirPath) : null;
-    while (bodyFiles != null && bodyFiles.GetNext(path, sizeof(path), fileType))
+    while (bodyFiles != null && bodyFiles.GetNext(name, sizeof(name), fileType))
     {
-        Format(path, sizeof(path), "%s/%s", filesDirPath, path);
+        // Saved paths come from BuildPath too, which writes backslashes on Windows
+        BuildPath(Path_SM, path, sizeof(path), "%s/files/%s", DATA_PATH, name);
 
         if (fileType == FileType_File && !usedFiles.ContainsKey(path))
         {
