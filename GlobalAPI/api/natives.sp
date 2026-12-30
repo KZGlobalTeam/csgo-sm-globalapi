@@ -119,7 +119,7 @@ public int Native_SendRequest(Handle plugin, int numParams)
 
     if (hData.KeyRequired && !gB_usingAPIKey && !gCV_Debug.BoolValue)
     {
-        LogMessage("[GlobalAPI] Using this method requires an API key, and you dont seem to have one setup!");
+        LogMessage("[GlobalAPI] Using this method requires an API key, and you don't seem to have one setup!");
         CleanupRequestData(hData);
         return false;
     }
