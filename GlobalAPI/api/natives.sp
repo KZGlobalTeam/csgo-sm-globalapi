@@ -673,8 +673,19 @@ public int Native_GetPlayerRanks(Handle plugin, int numParams)
     }
 
     char[][] steamId64s = new char[maxCount][GlobalAPI_Max_QueryParam_Length];
+    ExplodeString(steamId64List, ",", steamId64s, maxCount, GlobalAPI_Max_QueryParam_Length);
+
     // The API rejects an empty "steamid64s="
-    int count = steamId64List[0] == '\0' ? 0 : ExplodeString(steamId64List, ",", steamId64s, maxCount, GlobalAPI_Max_QueryParam_Length);
+    int count = 0;
+    for (int i = 0; i < maxCount; i++)
+    {
+        TrimString(steamId64s[i]);
+
+        if (steamId64s[i][0] != '\0')
+        {
+            strcopy(steamId64s[count++], GlobalAPI_Max_QueryParam_Length, steamId64s[i]);
+        }
+    }
 
     hData.AddStringArray("steamid64s", steamId64s, count);
 
