@@ -82,7 +82,7 @@ public void OnPluginStart()
     ConVar metamodCvar = FindConVar("metamod_version");
     metamodCvar.GetString(gC_MetamodVersion, sizeof(gC_MetamodVersion));
 
-    ConVar sourcemodCvar = FindConVar("sourcemod_Version");
+    ConVar sourcemodCvar = FindConVar("sourcemod_version");
     sourcemodCvar.GetString(gC_SourcemodVersion, sizeof(gC_SourcemodVersion));
 
     UpdateBaseUrl();
