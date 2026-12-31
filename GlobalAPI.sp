@@ -4,6 +4,9 @@
 #define API_KEY_FILE "cfg/sourcemod/globalapi-key.cfg"
 #define API_KEY_FALLBACK_FILE "configs/globalapi-key.cfg"
 
+// Larger ones can hit the 8 s script timeout, or leave no heap for requests sent from the callback
+#define MAX_RESPONSE_SIZE 2621440
+
 // =========================================================== //
 
 #include <sourcemod>
