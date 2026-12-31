@@ -42,9 +42,9 @@ public void Global_HTTP_Completed(Handle request, bool failure, bool requestSucc
         }
         else if (responseBodySize > MAX_RESPONSE_SIZE)
         {
-            char endpoint[GlobalAPI_Max_BaseUrl_Length];
-            hData.GetString("endpoint", endpoint, sizeof(endpoint));
-            LogError("[GlobalAPI] Response from \"%s\" is too large (%d bytes)", endpoint, responseBodySize);
+            char requestUrl[GlobalAPI_Max_QueryUrl_Length];
+            hData.GetString("url", requestUrl, sizeof(requestUrl));
+            LogError("[GlobalAPI] Response from \"%s\" is too large (%d bytes)", requestUrl, responseBodySize);
 
             CallForward_NoResponse(hData);
         }
