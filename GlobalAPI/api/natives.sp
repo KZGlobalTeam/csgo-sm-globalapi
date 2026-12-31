@@ -251,9 +251,10 @@ public int Native_CreateJumpstat(Handle plugin, int numParams)
     AddNativeString(hData, "json_jump_info", 6, GlobalAPI_Max_QueryParam_Length * 1250);
     hData.AddNum("tickrate", GetNativeCell(7));
     hData.AddNum("msl_count", GetNativeCell(8));
-    hData.AddBool("is_crouch_bind", GetNativeCell(9));
-    hData.AddBool("is_forward_bind", GetNativeCell(10));
-    hData.AddBool("is_crouch_boost", GetNativeCell(11));
+    // Integers in the API, unlike the GET filters
+    hData.AddNum("is_crouch_bind", GetNativeCell(9) ? 1 : 0);
+    hData.AddNum("is_forward_bind", GetNativeCell(10) ? 1 : 0);
+    hData.AddNum("is_crouch_boost", GetNativeCell(11) ? 1 : 0);
     hData.AddNum("strafe_count", GetNativeCell(12));
 
     hData.KeyRequired = true;
