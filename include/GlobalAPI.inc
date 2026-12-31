@@ -278,8 +278,8 @@ native bool GlobalAPI_GetBans(
  * @param data          Optional data to pass
  * @param steamId       SteamID2 of the user
  * @param banType       Type of the ban
- * @param stats         Stats of the ban
- * @param notes         Notes of the ban
+ * @param stats         Stats of the ban, cut after 511 bytes
+ * @param notes         Notes of the ban, cut after 1023 bytes
  * @param ipAddress     IP address of the user
  * @return              Whether request was successfully sent
  */
@@ -349,7 +349,7 @@ native bool GlobalAPI_GetJumpstats(
  * @param steamId       SteamID2 of the user
  * @param jumpType      Type of the jump
  * @param distance      Distance of the jump
- * @param jumpJsonInfo  Data of the jump
+ * @param jumpJsonInfo  Data of the jump, cut after 79999 bytes
  * @param tickRate      Tickrate of the server
  * @param mslCount      Msl count of the jump
  * @param isCrouchBind  Whether crouch bind was used
