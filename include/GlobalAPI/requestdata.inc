@@ -430,6 +430,7 @@ methodmap GlobalAPIRequestData < JSON_Object
                 hArray.PushInt(value[i]);
             }
 
+            DeleteOldArray(this, key);
             this.SetObject(key, hArray);
             this.SetHidden(key, false);
         }
@@ -458,6 +459,7 @@ methodmap GlobalAPIRequestData < JSON_Object
                 hArray.PushString(value[i]);
             }
 
+            DeleteOldArray(this, key);
             this.SetObject(key, hArray);
             this.SetHidden(key, false);
         }
@@ -548,6 +550,15 @@ methodmap GlobalAPIRequestData < JSON_Object
 }
 
 // =====[ PRIVATE ]=====
+
+static void DeleteOldArray(GlobalAPIRequestData hData, const char[] key)
+{
+    if (hData.GetType(key) == JSON_Type_Object)
+    {
+        JSON_Object hOld = hData.GetObject(key);
+        json_cleanup_and_delete(hOld);
+    }
+}
 
 static void BoolToString(bool value, char[] buffer, int maxlength)
 {
