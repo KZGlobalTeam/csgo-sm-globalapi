@@ -201,6 +201,9 @@ bool PrepareAndSend(GlobalAPIRequest request, GlobalAPIRequestData hData, const 
     {
         LogError("[GlobalAPI] Could not send request to \"%s\"", requestUrl);
 
+        hData.Failure = true;
+        Call_Global_OnRequestFailed(request, hData);
+
         delete request;
         CleanupRequestData(hData);
         return false;

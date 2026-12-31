@@ -9,6 +9,13 @@ bool HTTPPost(GlobalAPIRequestData hData)
     {
         LogError("[GlobalAPI] Could not create request to \"%s\"", requestUrl);
 
+        // Without a url every resend would fail too
+        if (requestUrl[0] != '\0')
+        {
+            hData.Failure = true;
+            Call_Global_OnRequestFailed(request, hData);
+        }
+
         CleanupRequestData(hData);
         return false;
     }

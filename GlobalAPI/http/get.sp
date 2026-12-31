@@ -23,6 +23,9 @@ bool HTTPGet(GlobalAPIRequestData hData)
     {
         LogError("[GlobalAPI] Could not create request to \"%s\"", requestUrl);
 
+        hData.Failure = true;
+        Call_Global_OnRequestFailed(request, hData);
+
         CleanupRequestData(hData);
         return false;
     }

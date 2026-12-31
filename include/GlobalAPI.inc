@@ -138,6 +138,7 @@ forward void GlobalAPI_OnInitialized();
 /**
  * Called when GlobalAPI plugin has failed a request
  *
+ * @note                Also called when a request could not be created or sent, request can be null then
  * @param request       Handle to the request failed
  * @param hData         Handle to request's GlobalAPIRequestData
  * @noreturn
