@@ -67,7 +67,7 @@ methodmap GlobalAPIRequestData < JSON_Object
    /**
      * Sets a key as default
      *
-     * @note                This sets them as "Handle" type
+     * @note                This stores a hidden 0, which is not sent
      * @note                See GlobalAPI.inc for default values
      * @param key           Key to set as default
      * @noreturn
