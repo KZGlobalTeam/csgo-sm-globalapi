@@ -65,7 +65,7 @@ public void Global_HTTP_Data(const char[] response, GlobalAPIRequestData hData)
 
     if (hJson == null)
     {
-        hJson = DecodeBareValue(response);
+        hJson = DecodeBareValue(response, hData);
     }
 
     CallForward(hJson, hData);
@@ -114,16 +114,26 @@ static void SaveResponseBody(Handle request, GlobalAPIRequestData hData)
 }
 
 // records/place returns a bare number, json_decode only takes objects and arrays
-static JSON_Object DecodeBareValue(const char[] response)
+static JSON_Object DecodeBareValue(const char[] response, GlobalAPIRequestData hData)
 {
+    char error[256];
+    json_get_last_error(error, sizeof(error));
+
     // Fixed size, a copy of a large body would not fit the heap
     char wrapped[1024];
     FormatEx(wrapped, sizeof(wrapped), "{\"result\":%s}", response);
 
     JSON_Object hJson = json_decode(wrapped);
 
+    if (hJson == null)
+    {
+        char requestUrl[GlobalAPI_Max_QueryUrl_Length];
+        hData.GetString("url", requestUrl, sizeof(requestUrl));
+        LogError("[GlobalAPI] Could not decode response from \"%s\": %s", requestUrl, error);
+    }
+
     // A "null" response stays null
-    if (hJson != null && hJson.GetType("result") == JSON_Type_Object)
+    else if (hJson.GetType("result") == JSON_Type_Object)
     {
         json_cleanup_and_delete(hJson);
     }
