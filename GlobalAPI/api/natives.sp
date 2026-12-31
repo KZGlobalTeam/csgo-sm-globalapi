@@ -175,8 +175,8 @@ public int Native_GetBans(Handle plugin, int numParams)
     AddNativeString(hData, "ip", 6);
     AddNativeString(hData, "steamid64", 7);
     AddNativeString(hData, "steam_id", 8);
-    AddNativeString(hData, "notes_contains", 9);
-    AddNativeString(hData, "stats_contains", 10);
+    AddNativeString(hData, "notes_contains", 9, GlobalAPI_Max_QueryParams_Length);
+    AddNativeString(hData, "stats_contains", 10, GlobalAPI_Max_QueryParams_Length);
     hData.AddNum("server_id", GetNativeCell(11));
     AddNativeString(hData, "created_since", 12);
     AddNativeString(hData, "updated_since", 13);
