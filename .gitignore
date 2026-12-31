@@ -1,0 +1,6 @@
+.vscode
+compiled/
+spcomp*
+*.exe
+*.dat
+*.smx
