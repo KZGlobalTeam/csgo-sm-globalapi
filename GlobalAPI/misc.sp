@@ -17,7 +17,7 @@ static bool ReadAPIKeyFile(const char[] fileToRead)
     File file = OpenFile(fileToRead, "r");
     if (file == null)
     {
-        LogError("Cannot open file %s", fileToRead);
+        LogError("[GlobalAPI] Cannot open file %s", fileToRead);
         return false;
     }
 
@@ -55,7 +55,7 @@ void CreateAPIKeyFile()
     File file = OpenFile(API_KEY_FILE, "w");
     if (file == null)
     {
-        LogError("Cannot create file %s", API_KEY_FILE);
+        LogError("[GlobalAPI] Cannot create file %s", API_KEY_FILE);
         return;
     }
 
