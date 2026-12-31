@@ -195,7 +195,12 @@ bool PrepareAndSend(GlobalAPIRequest request, GlobalAPIRequestData hData, const 
     request.SetAcceptHeaders(hData);
     request.SetContentTypeHeader(hData);
     request.SetRequestOriginHeader(hData);
-    request.SetAuthenticationHeader(gC_apiKey);
+
+    // Other plugins can send requests to any url
+    if (StrContains(requestUrl, GlobalAPI_BaseUrl) == 0 || StrContains(requestUrl, GlobalAPI_Staging_BaseUrl) == 0)
+    {
+        request.SetAuthenticationHeader(gC_apiKey);
+    }
 
     if (!request.Send(hData))
     {
