@@ -5,7 +5,7 @@ on:
     branches: [master, dev]
     tags: ["*"]
   pull_request:
-    branches: ["*"]
+    branches: ["**"]
   workflow_dispatch:
 
 jobs:
