@@ -279,12 +279,13 @@ public Action CheckForRequests(Handle timer)
     char bodyFilePath[PLATFORM_MAX_PATH];
     requestData.GetBodyFile(bodyFilePath, sizeof(bodyFilePath));
 
-    if (bodyFilePath[0] != '\0' && !FileExists(bodyFilePath))
+    if (bodyFilePath[0] != '\0' && FileSize(bodyFilePath) <= 0)
     {
-        LogError("Dropping retrying file %s, its body file %s is missing", dataFile, bodyFilePath);
+        LogError("Dropping retrying file %s, its body file %s is missing or empty", dataFile, bodyFilePath);
 
         json_cleanup_and_delete(requestData);
         DeleteFile(dataFile);
+        DeleteFile(bodyFilePath);
         return Plugin_Continue;
     }
 
