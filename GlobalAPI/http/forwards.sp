@@ -1,6 +1,6 @@
 void Global_HTTP_Started(Handle request, GlobalAPIRequestData hData)
 {
-    hData.SetFloat("_requestStartTime", GetEngineTime());
+    hData.SetInt("_requestStartTime", GetSysTickCount());
     hData.SetHidden("_requestStartTime", true);
 
     Call_Global_OnRequestStarted(request, hData);
@@ -136,11 +136,13 @@ static JSON_Object DecodeBareValue(const char[] response)
 
 static int CalculateResponseTime(GlobalAPIRequestData hData)
 {
-    float timeNow = GetEngineTime();
-    float startTime = hData.GetFloat("_requestStartTime");
+    int startTime = hData.GetInt("_requestStartTime");
 
     // Remove temporary key
     hData.Remove("_requestStartTime");
 
-    return RoundFloat((timeNow - startTime) * 1000);
+    int elapsed = GetSysTickCount() - startTime;
+
+    // On Linux the tick count goes from INT_MAX back to 0
+    return elapsed < 0 ? elapsed + 0x7FFFFFFF : elapsed;
 }
