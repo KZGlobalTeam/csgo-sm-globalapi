@@ -68,10 +68,7 @@ public void Global_HTTP_Data(const char[] response, GlobalAPIRequestData hData)
         hJson = DecodeBareValue(response);
     }
 
-    any data = hData.Data;
-    Handle hFwd = hData.Callback;
-
-    CallForward(hFwd, hJson, hData, data);
+    CallForward(hJson, hData);
 
     // Cleanup
     json_cleanup_and_delete(hJson);

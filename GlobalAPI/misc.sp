@@ -84,10 +84,7 @@ void FormatPathParam(char[] buffer, int maxlength, const char[] param, const cha
 // We do not care. We call the forward with data as null anyways
 void CallForward_NoResponse(GlobalAPIRequestData hData)
 {
-    any data = hData.Data;
-    Handle hFwd = hData.Callback;
-
-    CallForward(hFwd, null, hData, data);
+    CallForward(null, hData);
     CleanupRequestData(hData);
 }
 
@@ -120,15 +117,17 @@ void CleanupRequestData(GlobalAPIRequestData hData)
     delete hFwd;
 }
 
-void CallForward(Handle hFwd, JSON_Object hJson, GlobalAPIRequestData hData, any data)
+void CallForward(JSON_Object hJson, GlobalAPIRequestData hData)
 {
+    Handle hFwd = hData.Callback;
+
     if (hFwd != null)
     {
         GlobalAPI_DebugMessage("Called a forward!");
         Call_StartForward(hFwd);
         Call_PushCell(hJson);
         Call_PushCell(hData);
-        Call_PushCell(data);
+        Call_PushCell(hData.Data);
         Call_Finish();
     }
 
