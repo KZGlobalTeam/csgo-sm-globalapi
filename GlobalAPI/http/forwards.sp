@@ -40,6 +40,14 @@ public void Global_HTTP_Completed(Handle request, bool failure, bool requestSucc
 
             CallForward_NoResponse(hData);
         }
+        else if (responseBodySize > MAX_RESPONSE_SIZE)
+        {
+            char endpoint[GlobalAPI_Max_BaseUrl_Length];
+            hData.GetString("endpoint", endpoint, sizeof(endpoint));
+            LogError("[GlobalAPI] Response from \"%s\" is too large (%d bytes)", endpoint, responseBodySize);
+
+            CallForward_NoResponse(hData);
+        }
         else if (!SteamWorks_GetHTTPResponseBodyCallback(request, Global_HTTP_Data, hData))
         {
             CallForward_NoResponse(hData);
@@ -111,9 +119,9 @@ static void SaveResponseBody(Handle request, GlobalAPIRequestData hData)
 // records/place returns a bare number, json_decode only takes objects and arrays
 static JSON_Object DecodeBareValue(const char[] response)
 {
-    int length = strlen(response) + 12;
-    char[] wrapped = new char[length];
-    FormatEx(wrapped, length, "{\"result\":%s}", response);
+    // Fixed size, a copy of a large body would not fit the heap
+    char wrapped[1024];
+    FormatEx(wrapped, sizeof(wrapped), "{\"result\":%s}", response);
 
     JSON_Object hJson = json_decode(wrapped);
 
