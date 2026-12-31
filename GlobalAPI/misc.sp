@@ -91,8 +91,11 @@ void CallForward_NoResponse(GlobalAPIRequestData hData)
     CleanupRequestData(hData);
 }
 
-GlobalAPIRequestData CreateRequestData(Handle plugin, Function callback, any data)
+// Reads native parameters 1 and 2
+GlobalAPIRequestData CreateRequestData(Handle plugin)
 {
+    Function callback = GetNativeCell(1);
+
     GlobalAPIRequestData hData = new GlobalAPIRequestData(plugin);
 
     Handle hFwd = CreateForward(ET_Ignore, Param_Cell, Param_Cell, Param_Cell);
@@ -102,7 +105,7 @@ GlobalAPIRequestData CreateRequestData(Handle plugin, Function callback, any dat
         AddToForward(hFwd, plugin, callback);
     }
 
-    hData.Data = data;
+    hData.Data = GetNativeCell(2);
     hData.Callback = hFwd;
 
     return hData;

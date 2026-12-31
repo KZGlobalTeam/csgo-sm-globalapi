@@ -166,10 +166,7 @@ public int Native_DebugMessage(Handle plugin, int numParams)
 #define GlobalAPI_GetAuthStatus_Endpoint "auth/status"
 public int Native_GetAuthStatus(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.KeyRequired = true;
     hData.RequestType = GlobalAPIRequestType_GET;
@@ -182,10 +179,7 @@ public int Native_GetAuthStatus(Handle plugin, int numParams)
 #define GlobalAPI_GetBans_Endpoint "bans"
 public int Native_GetBans(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     AddNativeString(hData, "ban_types", 3, GlobalAPI_Max_QueryParams_Length);
     AddNativeString(hData, "ban_types_list", 4, GlobalAPI_Max_QueryParams_Length);
     hData.AddBool("is_expired", GetNativeCell(5));
@@ -210,10 +204,7 @@ public int Native_GetBans(Handle plugin, int numParams)
 #define GlobalAPI_CreateBan_Endpoint "bans"
 public int Native_CreateBan(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     AddNativeString(hData, "steam_id", 3);
     AddNativeString(hData, "ban_type", 4);
     AddNativeString(hData, "stats", 5, GlobalAPI_Max_QueryParam_Length * 8);
@@ -231,10 +222,7 @@ public int Native_CreateBan(Handle plugin, int numParams)
 #define GlobalAPI_GetJumpstats_Endpoint "jumpstats"
 public int Native_GetJumpstats(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     hData.AddNum("id", GetNativeCell(3));
     hData.AddNum("server_id", GetNativeCell(4));
     AddNativeString(hData, "steamid64", 5);
@@ -252,10 +240,7 @@ public int Native_GetJumpstats(Handle plugin, int numParams)
 #define GlobalAPI_CreateJumpstat_Endpoint "jumpstats"
 public int Native_CreateJumpstat(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     AddNativeString(hData, "steam_id", 3);
     hData.AddNum("jump_type", GetNativeCell(4));
     hData.AddFloat("distance", GetNativeCell(5));
@@ -279,13 +264,10 @@ public int Native_CreateJumpstat(Handle plugin, int numParams)
 #define GlobalAPI_GetJumpstatTop_Endpoint "jumpstats/{jump_type}/top"
 public int Native_GetJumpstatTop(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
     char jumpType[GlobalAPI_Max_QueryParam_Length];
     GetNativeString(3, jumpType, sizeof(jumpType));
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     hData.AddNum("id", GetNativeCell(4));
     hData.AddNum("server_id", GetNativeCell(5));
     AddNativeString(hData, "steamid64", 6);
@@ -302,13 +284,10 @@ public int Native_GetJumpstatTop(Handle plugin, int numParams)
 #define GlobalAPI_GetJumpstatTop30_Endpoint "jumpstats/{jump_type}/top30"
 public int Native_GetJumpstatTop30(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
     char jumpType[GlobalAPI_Max_QueryParam_Length];
     GetNativeString(3, jumpType, sizeof(jumpType));
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
@@ -320,10 +299,7 @@ public int Native_GetJumpstatTop30(Handle plugin, int numParams)
 #define GlobalAPI_GetMaps_Endpoint "maps"
 public int Native_GetMaps(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     AddNativeString(hData, "name", 3, GlobalAPI_Max_QueryParam_Length * 4);
     hData.AddNum("larger_than_filesize", GetNativeCell(4));
     hData.AddNum("smaller_than_filesize", GetNativeCell(5));
@@ -344,11 +320,9 @@ public int Native_GetMaps(Handle plugin, int numParams)
 #define GlobalAPI_GetMapById_Endpoint "maps/{id}"
 public int Native_GetMapById(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
     int id = GetNativeCell(3);
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
@@ -360,13 +334,10 @@ public int Native_GetMapById(Handle plugin, int numParams)
 #define GlobalAPI_GetMapByName_Endpoint "maps/name/{map_name}"
 public int Native_GetMapByName(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
     char name[GlobalAPI_Max_QueryParam_Length * 4];
     GetNativeString(3, name, sizeof(name));
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
@@ -378,10 +349,7 @@ public int Native_GetMapByName(Handle plugin, int numParams)
 #define GlobalAPI_GetModes_Endpoint "modes"
 public int Native_GetModes(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
@@ -393,11 +361,9 @@ public int Native_GetModes(Handle plugin, int numParams)
 #define GlobalAPI_GetModeById_Endpoint "modes/id/{id}"
 public int Native_GetModeById(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
     int id = GetNativeCell(3);
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
@@ -409,13 +375,10 @@ public int Native_GetModeById(Handle plugin, int numParams)
 #define GlobalAPI_GetModeByName_Endpoint "modes/name/{mode_name}"
 public int Native_GetModeByName(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
     char name[GlobalAPI_Max_QueryParam_Length];
     GetNativeString(3, name, sizeof(name));
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
@@ -427,9 +390,6 @@ public int Native_GetModeByName(Handle plugin, int numParams)
 #define GlobalAPI_GetPlayers_Endpoint "players"
 public int Native_GetPlayers(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
     char name[GlobalAPI_Max_QueryParam_Length * 4];
     int offset = DEFAULT_INT;
     int limit = DEFAULT_INT;
@@ -442,7 +402,7 @@ public int Native_GetPlayers(Handle plugin, int numParams)
         limit = GetNativeCell(10);
     }
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     AddNativeString(hData, "steam_id", 3);
     hData.AddBool("is_banned", GetNativeCell(4));
     hData.AddNum("total_records", GetNativeCell(5));
@@ -462,13 +422,10 @@ public int Native_GetPlayers(Handle plugin, int numParams)
 #define GlobalAPI_GetPlayerBySteamId_Endpoint "players/steamid/{steamid}"
 public int Native_GetPlayerBySteamId(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
     char steamId[GlobalAPI_Max_QueryParam_Length];
     GetNativeString(3, steamId, sizeof(steamId));
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
@@ -480,16 +437,13 @@ public int Native_GetPlayerBySteamId(Handle plugin, int numParams)
 #define GlobalAPI_GetPlayerBySteamIdAndIp_Endpoint "players/steamid/{steamid}/ip/{ip}"
 public int Native_GetPlayerBySteamIdAndIp(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
     char steamId[GlobalAPI_Max_QueryParam_Length];
     GetNativeString(3, steamId, sizeof(steamId));
 
     char ip[GlobalAPI_Max_QueryParam_Length];
     GetNativeString(4, ip, sizeof(ip));
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.KeyRequired = true;
     hData.RequestType = GlobalAPIRequestType_GET;
@@ -502,13 +456,10 @@ public int Native_GetPlayerBySteamIdAndIp(Handle plugin, int numParams)
 #define GlobalAPI_GetPlayerAlts_Endpoint "players/steamid/{steamid}/alts"
 public int Native_GetPlayerAlts(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
     char steamId[GlobalAPI_Max_QueryParam_Length];
     GetNativeString(3, steamId, sizeof(steamId));
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
@@ -520,10 +471,7 @@ public int Native_GetPlayerAlts(Handle plugin, int numParams)
 #define GlobalAPI_GetBannedPlayers_Endpoint "players/get_banned_players/steamid"
 public int Native_GetBannedPlayers(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     AddNativeString(hData, "steamids", 3, GlobalAPI_Max_QueryParams_Length);
 
     hData.RequestType = GlobalAPIRequestType_GET;
@@ -536,10 +484,7 @@ public int Native_GetBannedPlayers(Handle plugin, int numParams)
 #define GlobalAPI_CreateRecord_Endpoint "records"
 public int Native_CreateRecord(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     AddNativeString(hData, "steam_id", 3);
     hData.AddNum("map_id", GetNativeCell(4));
     AddNativeString(hData, "mode", 5);
@@ -559,11 +504,9 @@ public int Native_CreateRecord(Handle plugin, int numParams)
 #define GlobalAPI_GetRecordPlaceById_Endpoint "records/place/{id}"
 public int Native_GetRecordPlaceById(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
     int id = GetNativeCell(3);
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
@@ -575,9 +518,6 @@ public int Native_GetRecordPlaceById(Handle plugin, int numParams)
 #define GlobalAPI_GetRecordsTop_Endpoint "records/top"
 public int Native_GetRecordsTop(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
     int serverId = DEFAULT_INT;
     bool isOverall = DEFAULT_BOOL;
     int recordFilterId = DEFAULT_INT;
@@ -590,7 +530,7 @@ public int Native_GetRecordsTop(Handle plugin, int numParams)
         recordFilterId = GetNativeCell(16);
     }
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     AddNativeString(hData, "steam_id", 3);
     AddNativeString(hData, "steamid64", 4);
     hData.AddNum("map_id", GetNativeCell(5));
@@ -616,10 +556,7 @@ public int Native_GetRecordsTop(Handle plugin, int numParams)
 #define GlobalAPI_GetRecordsTopRecent_Endpoint "records/top/recent"
 public int Native_GetRecordsTopRecent(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     AddNativeString(hData, "steam_id", 3);
     AddNativeString(hData, "steamid64", 4);
     hData.AddNum("map_id", GetNativeCell(5));
@@ -645,10 +582,7 @@ public int Native_GetRecordsTopRecent(Handle plugin, int numParams)
 #define GlobalAPI_GetRecordsTopWorldRecords_Endpoint "records/top/world_records"
 public int Native_GetRecordsTopWorldRecords(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     AddRecordFilters(hData);
     AddNativeString(hData, "mapTag", 14);
     hData.AddNum("offset", GetNativeCell(15));
@@ -664,11 +598,9 @@ public int Native_GetRecordsTopWorldRecords(Handle plugin, int numParams)
 #define GlobalAPI_GetRecordById_Endpoint "records/{id}"
 public int Native_GetRecordById(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
     int id = GetNativeCell(3);
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
@@ -680,10 +612,7 @@ public int Native_GetRecordById(Handle plugin, int numParams)
 #define GlobalAPI_GetRecordsRecordFilter_Endpoint "records/record_filter"
 public int Native_GetRecordsRecordFilter(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     AddRecordFilters(hData);
     hData.AddNum("offset", GetNativeCell(14));
     hData.AddNum("limit", GetNativeCell(15));
@@ -698,10 +627,7 @@ public int Native_GetRecordsRecordFilter(Handle plugin, int numParams)
 #define GlobalAPI_GetServers_Endpoint "servers"
 public int Native_GetServers(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     hData.AddNum("id", GetNativeCell(3));
     hData.AddNum("port", GetNativeCell(4));
     AddNativeString(hData, "ip", 5);
@@ -721,11 +647,9 @@ public int Native_GetServers(Handle plugin, int numParams)
 #define GlobalAPI_GetServerById_Endpoint "servers/{id}"
 public int Native_GetServerById(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
     int id = GetNativeCell(3);
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
@@ -737,13 +661,10 @@ public int Native_GetServerById(Handle plugin, int numParams)
 #define GlobalAPI_GetServersByName_Endpoint "servers/name/{server_name}"
 public int Native_GetServersByName(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
     char serverName[GlobalAPI_Max_QueryParam_Length * 4];
     GetNativeString(3, serverName, sizeof(serverName));
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
@@ -755,10 +676,7 @@ public int Native_GetServersByName(Handle plugin, int numParams)
 #define GlobalAPI_GetServersOwned_Endpoint "servers/owned"
 public int Native_GetServersOwned(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     hData.AddNum("offset", GetNativeCell(3));
     hData.AddNum("limit", GetNativeCell(4));
 
@@ -773,9 +691,6 @@ public int Native_GetServersOwned(Handle plugin, int numParams)
 #define GlobalAPI_GetPlayerRanks_Endpoint "player_ranks"
 public int Native_GetPlayerRanks(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
     char steamId64List[GlobalAPI_Max_QueryParams_Length];
     GetNativeString(7, steamId64List, sizeof(steamId64List));
 
@@ -787,7 +702,7 @@ public int Native_GetPlayerRanks(Handle plugin, int numParams)
         GetNativeString(21, mapTag, sizeof(mapTag));
     }
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     hData.AddNum("points_greater_than", GetNativeCell(3));
     hData.AddFloat("average_greater_than", GetNativeCell(4));
     hData.AddFloat("rating_greater_than", GetNativeCell(5));
@@ -850,10 +765,7 @@ public int Native_GetRecordFilterDistributions(Handle plugin, int numParams)
 #define GlobalAPI_GetReplayList_Endpoint "records/replay/list"
 public int Native_GetReplayList(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     hData.AddNum("offset", GetNativeCell(3));
     hData.AddNum("limit", GetNativeCell(4));
 
@@ -867,11 +779,9 @@ public int Native_GetReplayList(Handle plugin, int numParams)
 #define GlobalAPI_GetReplayByRecordId_Endpoint "records/{record_id}/replay"
 public int Native_GetReplayByRecordId(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
     int recordId = GetNativeCell(3);
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.RequestType = GlobalAPIRequestType_GET;
     hData.AcceptType = GlobalAPIRequestAcceptType_OctetStream;
@@ -884,11 +794,9 @@ public int Native_GetReplayByRecordId(Handle plugin, int numParams)
 #define GlobalAPI_GetReplayByReplayId_Endpoint "records/replay/{replay_id}"
 public int Native_GetReplayByReplayId(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
     int replayId = GetNativeCell(3);
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.RequestType = GlobalAPIRequestType_GET;
     hData.AcceptType = GlobalAPIRequestAcceptType_OctetStream;
@@ -901,14 +809,12 @@ public int Native_GetReplayByReplayId(Handle plugin, int numParams)
 #define GlobalAPI_CreateReplayForRecordId_Endpoint "records/{record_id}/replay"
 public int Native_CreateReplayForRecordId(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
     int recordId = GetNativeCell(3);
 
     char replayPath[PLATFORM_MAX_PATH];
     GetNativeString(4, replayPath, sizeof(replayPath));
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     hData.AddBodyFile(replayPath);
 
     hData.KeyRequired = true;
@@ -923,10 +829,7 @@ public int Native_CreateReplayForRecordId(Handle plugin, int numParams)
 #define GlobalAPI_GetOverall_Endpoint "overall"
 public int Native_GetOverall(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     AddNativeIntArray(hData, "map_ids", 3, 4);
     AddNativeIntArray(hData, "mode_ids", 5, 6);
     AddNativeIntArray(hData, "stages", 7, 8);
@@ -944,13 +847,10 @@ public int Native_GetOverall(Handle plugin, int numParams)
 #define GlobalAPI_GetTeam_Endpoint "team/{role}"
 public int Native_GetTeam(Handle plugin, int numParams)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
     char role[GlobalAPI_Max_QueryParam_Length];
     GetNativeString(3, role, sizeof(role));
 
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
 
     hData.RequestType = GlobalAPIRequestType_GET;
 
@@ -1034,10 +934,7 @@ static void AddJumpstatFilters(GlobalAPIRequestData hData)
 
 static bool SendRecordFiltersRequest(Handle plugin, const char[] endpoint)
 {
-    Function callback = GetNativeCell(1);
-    any data = GetNativeCell(2);
-
-    GlobalAPIRequestData hData = CreateRequestData(plugin, callback, data);
+    GlobalAPIRequestData hData = CreateRequestData(plugin);
     AddRecordFilters(hData);
     hData.AddBool("is_overall", GetNativeCell(14));
     hData.AddNum("offset", GetNativeCell(15));
