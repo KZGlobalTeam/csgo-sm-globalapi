@@ -72,6 +72,12 @@ public void OnLibraryAdded(const char[] name)
 
 public void GlobalAPI_OnRequestFailed(Handle request, GlobalAPIRequestData hData)
 {
+    // Debug mode sends these without a key, a key added later would submit such tests
+    if (hData.KeyRequired && !GlobalAPI_HasAPIKey())
+    {
+        return;
+    }
+
     // A retried request still has its file
     if (!hData.IsRetried && IsRetryableRequest(hData))
     {
