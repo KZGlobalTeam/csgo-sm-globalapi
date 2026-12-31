@@ -3,9 +3,9 @@ name: Build
 on:
   push:
     branches: [master, dev]
-    tags: ["*"]
+    tags: ["**"]
   pull_request:
-    branches: ["*"]
+    branches: ["**"]
   workflow_dispatch:
 
 jobs:
