@@ -109,6 +109,7 @@ public int Native_SendRequest(Handle plugin, int numParams)
     // Only the owner can delete a handle, so other plugins' requests are sent as our copy
     if (plugin != GetMyHandle())
     {
+        ClearEnforcedTypes(hData);
         hData = view_as<GlobalAPIRequestData>(hData.DeepCopy());
 
         if (hData.Callback != null)
@@ -705,6 +706,27 @@ public int Native_CreateReplayForRecordId(Handle plugin, int numParams)
 }
 
 // =====[ PRIVATE ]=====
+
+// sm-json copies arrays with an enforced type as empty arrays
+static void ClearEnforcedTypes(JSON_Object obj)
+{
+    if (obj.IsArray)
+    {
+        view_as<JSON_Array>(obj).EnforceType(JSON_Type_Invalid);
+    }
+
+    for (int i = 0; i < obj.Length; i++)
+    {
+        int keySize = obj.GetKeySize(i);
+        char[] key = new char[keySize];
+        obj.GetKey(i, key, keySize);
+
+        if (obj.GetType(key) == JSON_Type_Object && obj.GetObject(key) != null)
+        {
+            ClearEnforcedTypes(obj.GetObject(key));
+        }
+    }
+}
 
 static bool SendToEndpointInt(GlobalAPIRequestData hData, const char[] endpoint, const char[] param, int value)
 {
